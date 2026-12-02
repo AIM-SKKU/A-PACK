@@ -1112,3 +1112,20 @@ video.video-wide, .loop-media.video-wide > :is(video, img:only-child) { height: 
 .radar-svg { max-width: 480px; }
 .radar-wrap { max-width: 42rem; margin-inline: auto; grid-template-columns: minmax(0, 1fr) 11rem; }
 @media (max-width: 48rem) { .radar-wrap { grid-template-columns: 1fr; } }
+
+/* ---- A-PACK layout (user 2026-12-02): wider page like ProLA / OmniMAC ----
+   Sections up to 1100px; running text capped at a ~900px measure. Videos and figures keep
+   their own caps (user asked for smaller media earlier the same day). Mobile keeps calc() width. */
+:root {
+  --page-width: min(1100px, calc(92% - clamp(2rem, 7vw, 6rem)));
+  --text-measure: 900px;
+}
+:is(.story-copy, .reading, .benchmark-group-panel, .radar-panel, .table-fold-body) > p,
+.story-copy > h3 { max-width: var(--text-measure); }
+/* abstract follows the same text measure, no extra indent, on the wide page */
+#abstract > p { max-inline-size: var(--text-measure); padding-inline: 0; }
+/* Fig. 2: text takes the free width, chart keeps a fixed comfortable size on the right */
+@media (min-width: 48.01rem) {
+  .story-split:has(.chart-views) { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: clamp(2rem, 5vw, 4.5rem); }
+  .story-block.story-split > .paper-figure { max-width: 24rem; justify-self: end; margin-inline: 0; }
+}
