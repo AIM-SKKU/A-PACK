@@ -4,7 +4,7 @@ defineSection({
   "blocks": [
     {
       "heading": "Keep audio first. Prune both later.",
-      "text": "Before the LLM, A-PACK keeps every audio token and compresses video with local audio–visual dynamics. Inside the LLM, it prunes low-relevance audio and video tokens with their KV-cache entries. No training.",
+      "text": "Keep all audio and compress video before the LLM; prune both inside it. No training.",
       "loopMedia": {
         "src": "assets/videos/method_loop.mp4",
         "poster": "assets/videos/method_loop_poster.webp",
@@ -14,7 +14,6 @@ defineSection({
     {
       "image": "assets/figures/fig3-overview.webp",
       "alt": "Figure 3: Stage 1 before the LLM keeps audio tokens, scores frames with local audio–visual CKA, allocates per-frame budgets and selects anchor and non-anchor tokens; Stage 2 inside the LLM prunes audio and visual tokens by query attention from a middle layer and removes their KV-cache entries.",
-      "caption": "Figure 3. A-PACK overview.",
       "notes": [
         {
           "icon": "cka-window",

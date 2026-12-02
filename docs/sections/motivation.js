@@ -4,7 +4,7 @@ defineSection({
   "blocks": [
     {
       "heading": "Early audio pruning can drop the cue that matters.",
-      "text": "Most compressors prune before the LLM reads the question, so a brief cue such as “Watch out!” can be lost.",
+      "text": "Pruning before the LLM reads the question can drop a brief cue like “Watch out!”.",
       "loopMedia": {
         "src": "assets/videos/motivation_loop.mp4",
         "poster": "assets/videos/motivation_poster.webp",
@@ -13,10 +13,9 @@ defineSection({
     },
     {
       "heading": "Audio carries more per token.",
-      "text": "Masking an audio token changes the answer 9.8× more than a video token, and audio has 1.7× higher effective rank.",
+      "text": "An audio token is 9.8× more important and 1.7× more diverse than a video token.",
       "image": "assets/figures/fig2-token-importance-diversity.webp",
-      "alt": "Figure 2: (a) per-token importance measured by occlusion KL and (b) per-token diversity measured by effective rank are both higher for audio tokens than for video tokens.",
-      "caption": "Figure 2. Audio tokens show higher per-token importance and diversity than video tokens. Higher occlusion KL indicates greater impact on predictions when removed, while higher effective rank indicates less redundancy."
+      "alt": "Figure 2: (a) per-token importance measured by occlusion KL and (b) per-token diversity measured by effective rank are both higher for audio tokens than for video tokens."
     }
   ]
 });

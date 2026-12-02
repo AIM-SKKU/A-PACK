@@ -4,7 +4,7 @@ defineSection({
   "blocks": [
     {
       "heading": "Highest accuracy at the same prefill FLOPs.",
-      "text": "Accuracy relative to Full Tokens: 98.8% / 97.0% on 7B and 97.2% / 95.5% on 3B at the 35% / 25% prefill-FLOPs tiers.",
+      "text": "Keeps 97.0% of full-token accuracy at 25% prefill FLOPs on Qwen2.5-Omni-7B.",
       "radar": {
         "axes": [
           "AVUT\n(7B)",
@@ -155,8 +155,7 @@ defineSection({
           }
         ],
         "highlight": "A-PACK",
-        "variantLabel": "Prefill-FLOPs tier",
-        "caption": "Accuracy (%) per benchmark on Qwen2.5-Omni-7B and 3B; each axis is scaled to the range of the compared methods. Video-MME is in the full table."
+        "variantLabel": "Prefill-FLOPs tier"
       },
       "collapseTable": "Full table (Table 1)",
       "groupLabel": "Backbone",
@@ -802,7 +801,7 @@ defineSection({
     {
       "id": "backbones",
       "heading": "Transfers to other audio–visual LLMs.",
-      "text": "On video-SALMONN 2+, A-PACK scores higher than every other compressor on all three benchmarks.",
+      "text": "Highest accuracy on all three benchmarks with video-SALMONN 2+ as well.",
       "stats": [
         {
           "value": "+6.58",
@@ -854,8 +853,7 @@ defineSection({
                 }
               ]
             },
-            "metricLabel": "Metric",
-            "caption": "A-PACK on video-SALMONN 2+ 7B at about 25% prefill FLOPs (24.7–24.9%)."
+            "metricLabel": "Metric"
           },
           "table": {
             "caption": "Accuracy (%) with video-SALMONN 2+ 7B, 128 frames. Bold marks the highest compressor score per benchmark.",
@@ -972,7 +970,7 @@ defineSection({
     {
       "id": "efficiency",
       "heading": "Lower memory, faster inference.",
-      "text": "Qwen2.5-Omni-7B on AVUT, 25% prefill-FLOPs tier, NVIDIA A6000.",
+      "text": "Qwen2.5-Omni-7B on AVUT at 25% prefill FLOPs.",
       "stats": [
         {
           "value": "2.05×",
@@ -1056,8 +1054,7 @@ defineSection({
             }
           ]
         },
-        "metricLabel": "Metric",
-        "caption": "Relative to Full Tokens (1.00×, 24.0 GB); higher is better."
+        "metricLabel": "Metric"
       },
       "table": {
         "caption": "Table 2 · Efficiency on AVUT with Qwen2.5-Omni-7B at the 25% prefill-FLOPs tier. Speedups are relative to Full Tokens. Bold and underline mark the best and second-best compressors.",
@@ -1155,7 +1152,6 @@ defineSection({
     },
     {
       "heading": "Shorter time to first token and faster decoding.",
-      "text": "On the ten longest WorldSense clips.",
       "stats": [
         {
           "value": "1.97×",
@@ -1178,8 +1174,7 @@ defineSection({
           "image": "assets/figures/fig4b-decoding.webp",
           "alt": "Figure 4(b): decoding throughput in tokens per second for Full Tokens, FastV, DyCoke, OmniZip and A-PACK."
         }
-      ],
-      "caption": "Figure 4. Inference efficiency of Qwen2.5-Omni-7B at the 25% prefill-FLOPs tier."
+      ]
     },
     {
       "id": "analysis",
@@ -1239,8 +1234,7 @@ defineSection({
               ]
             },
             "diverging": true,
-            "metricLabel": "Benchmark",
-            "caption": "Accuracy change relative to Random + Random (61.5% AVUT, 56.6% DailyOmni); bars start at zero."
+            "metricLabel": "Benchmark"
           },
           "table": {
             "caption": "Table 3 · Stage-combination ablation on Qwen2.5-Omni-7B. All non-base rows use a 50% pre-LLM retention ratio; only A-PACK prunes progressively.",
@@ -1388,8 +1382,7 @@ defineSection({
               ]
             },
             "diverging": true,
-            "metricLabel": "Benchmark",
-            "caption": "Accuracy change relative to Random + Random (57.3% AVUT, 55.0% DailyOmni); bars start at zero."
+            "metricLabel": "Benchmark"
           },
           "table": {
             "caption": "Table S3 · Stage-combination ablation on Qwen2.5-Omni-3B (same settings, L_mid = 18).",
@@ -1493,7 +1486,6 @@ defineSection({
     },
     {
       "heading": "Local alignment is a better selection cue.",
-      "text": "Only the scorer changes.",
       "stats": [
         {
           "value": "8 / 8",
@@ -1521,7 +1513,6 @@ defineSection({
           "alt": "Figure 7(d): WorldSense accuracy per domain for static cosine and A-PACK; A-PACK is higher in all eight domains."
         }
       ],
-      "caption": "Figure 7. (a) A local-window mask defines locally aligned audio–visual token pairs. (b) Static cosine can assign high similarity to temporally distant matches. (c) A-PACK uses gated local temporal correspondence to guide visual selection. (d) Local-window alignment improves all eight WorldSense domains (paired exact McNemar p = 0.0117).",
       "table": {
         "caption": "Table 4 · Alignment scorers under a fixed compression setting (Qwen2.5-Omni-7B). Only the scorer changes. Yes is the share of “Yes” answers on AVHBench. Bold and underline mark the best and second-best values.",
         "columns": [
