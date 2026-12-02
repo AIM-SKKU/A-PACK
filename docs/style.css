@@ -1129,3 +1129,6 @@ video.video-wide, .loop-media.video-wide > :is(video, img:only-child) { height: 
   .story-split:has(.chart-views) { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: clamp(2rem, 5vw, 4.5rem); }
   .story-block.story-split > .paper-figure { max-width: 24rem; justify-self: end; margin-inline: 0; }
 }
+/* Fig. 2 (2026-12-02): both panels in one row under the text; caption matches the figure width */
+.story-block > .paper-figure:has(img[src*="fig2-token-importance-diversity"]) { max-width: 40rem; }
+@media (max-width: 38rem) { #abstract > p { text-align: left; -webkit-hyphens: manual; hyphens: manual; } }

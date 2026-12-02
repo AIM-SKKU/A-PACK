@@ -12,22 +12,10 @@ defineSection({
       }
     },
     {
-      "layout": "split",
       "heading": "Audio carries more per token.",
       "text": "Masking an audio token changes the answer 9.8× more than a video token, and audio has 1.7× higher effective rank.",
-      "viewLabel": "Figure 2 panel",
-      "figureViews": [
-        {
-          "label": "Importance",
-          "image": "assets/figures/fig2a-token-importance.webp",
-          "alt": "Figure 2(a): per-token importance measured by occlusion KL is higher for audio tokens than for video tokens."
-        },
-        {
-          "label": "Diversity",
-          "image": "assets/figures/fig2b-token-diversity.webp",
-          "alt": "Figure 2(b): per-token diversity measured by effective rank is higher for audio than for video."
-        }
-      ],
+      "image": "assets/figures/fig2-token-importance-diversity.webp",
+      "alt": "Figure 2: (a) per-token importance measured by occlusion KL and (b) per-token diversity measured by effective rank are both higher for audio tokens than for video tokens.",
       "caption": "Figure 2. Audio tokens show higher per-token importance and diversity than video tokens. Higher occlusion KL indicates greater impact on predictions when removed, while higher effective rank indicates less redundancy."
     }
   ]
