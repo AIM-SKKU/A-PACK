@@ -39,7 +39,7 @@
   /* The masthead spans both columns. Article sections use a separate reading width. */
   --banner-width: min(95rem, calc(100% - clamp(4rem, 5vw, 5rem)));
   --text-size: clamp(1rem, .92rem + .4cqi, 1.125rem);
-  --subheading-size: clamp(1.3rem, 1.07rem + 1.25cqi, 1.75rem);
+  --subheading-size: clamp(1.15rem, 1rem + .9cqi, 1.45rem);
   --caption-size: clamp(.875rem, .82rem + .3cqi, 1rem);
   --page-width: min(825px, calc(92% - clamp(2rem, 7vw, 6rem)));
   --wide: 1040px;
@@ -140,7 +140,7 @@ button, input { accent-color: var(--accent); }
 .work-thumb { object-fit: cover; }
 
 .masthead { padding-block: clamp(2.25rem, 4.4vw, 4.15rem) 2.45rem; text-align: center; }
-.masthead h1 { max-width: 59rem; margin: 0 auto; color: var(--heading-ink); font-size: clamp(2.1rem, .95rem + 6.8cqi, 4.1rem); font-weight: 730; line-height: 1.07; letter-spacing: -.047em; text-wrap: balance; overflow-wrap: break-word; }
+.masthead h1 { max-width: 52rem; margin: 0 auto; color: var(--heading-ink); font-size: clamp(1.6rem, .85rem + 4cqi, 2.6rem); font-weight: 720; line-height: 1.07; letter-spacing: -.047em; text-wrap: balance; overflow-wrap: break-word; }
 .subtitle { max-width: 46rem; margin: .95rem auto 0; color: var(--muted); font-size: clamp(1.05rem, .94rem + .8cqi, 1.25rem); line-height: 1.55; font-weight: 440; letter-spacing: -.015em; text-wrap: balance; }
 .venue { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .8rem; margin: 1.4rem 0 0; }
 .venue-name { display: inline-flex; align-items: center; gap: .55rem; color: var(--heading-ink); font-size: 1.35rem; font-weight: 680; text-decoration: none; line-height: 1.1; }
@@ -188,7 +188,7 @@ figcaption, .table-note { margin: .55rem 0 0; color: var(--muted); font-size: va
 .teaser figcaption, .method-figure figcaption { text-align: start; }
 .paper-section { padding-top: clamp(3.1rem, 6vw, 5.3rem); }
 .paper-section > :where(p, div, figure) { font-size: var(--text-size); }
-.section-title { margin: 0 0 clamp(1.4rem, 2.3vw, 2.1rem); text-align: left; color: var(--heading-ink); font-weight: 740; letter-spacing: -.047em; font-size: clamp(1.65rem, 1.22rem + 2.35cqi, 2.5rem); line-height: 1.12; }
+.section-title { margin: 0 0 clamp(1.4rem, 2.3vw, 2.1rem); text-align: left; color: var(--heading-ink); font-weight: 740; letter-spacing: -.047em; font-size: clamp(1.45rem, 1.1rem + 1.8cqi, 2.05rem); line-height: 1.12; }
 .section-title::after { content: ""; display: block; width: 3.5rem; height: 3px; margin: .85rem 0 0; border-radius: 2px; background: linear-gradient(90deg, var(--heading-ink), var(--brand-light)); }
 #abstract > p {
   max-inline-size: 46.25rem;
@@ -1099,3 +1099,16 @@ video.video-wide, .loop-media.video-wide > :is(video, img:only-child) { height: 
 .bar-track.diverging::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); opacity: .6; }
 .bar-track.diverging .bar-fill { position: absolute; top: 0; left: var(--bar-left, 50%); width: var(--bar-pct, 0%); border-radius: 3px; }
 .bar-row.is-neg .bar-fill { background: color-mix(in srgb, #d97706 55%, var(--line)); }
+
+/* ---- Scale caps (2026-12-02): keep media proportional to the text column ---- */
+.paper-section .loop-media { max-width: 45rem; margin-inline: auto; }
+.paper-section .loop-media + figcaption { max-width: 45rem; margin-inline: auto; }
+/* Fig. 2 (bar chart beside its text): smaller figure, balanced split. */
+@media (min-width: 48.01rem) { .story-split:has(.chart-views) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.story-block.story-split > .paper-figure { max-width: 22rem; width: 100%; justify-self: center; margin-inline: auto; }
+.story-block.story-split > .chart-views .figure-trigger { padding: .5rem; }
+/* Full-column paper figures (Fig. 3, 4, 7) and the radar chart. */
+.story-block > .paper-figure, .story-block > .chart-views, .story-block > figure.paper-figure { max-width: 45rem; margin-inline: auto; }
+.radar-svg { max-width: 480px; }
+.radar-wrap { max-width: 42rem; margin-inline: auto; grid-template-columns: minmax(0, 1fr) 11rem; }
+@media (max-width: 48rem) { .radar-wrap { grid-template-columns: 1fr; } }
