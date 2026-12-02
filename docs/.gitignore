@@ -1,0 +1,9 @@
+# macOS Finder metadata
+.DS_Store
+._*
+
+# Local manuscript excluded from the shared project page
+/assets/streamlog-paper.pdf
+
+# Development-only files (demo page, StreamLoG example, screenshots) are not published
+/_dev/

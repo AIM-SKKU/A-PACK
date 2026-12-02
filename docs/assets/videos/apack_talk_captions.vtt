@@ -1,0 +1,850 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:04.411
+This video presents our AAAI 2027 paper,
+
+2
+00:00:04.411 --> 00:00:10.381
+Deferred Audio Pruning with Local
+Audio–Visual Dynamics for Omni-LLMs,
+
+3
+00:00:10.381 --> 00:00:15.754
+by Kyeongyoon Lee, Hongyeob Kim, Youngeun
+Kim and Sungeun Hong.
+
+4
+00:00:16.354 --> 00:00:22.432
+The method is A-PACK, a training-free
+token compression method for omni-modal
+LLMs.
+
+5
+00:00:22.652 --> 00:00:25.922
+One thing to remember: do not prune audio
+early.
+
+6
+00:00:26.142 --> 00:00:28.756
+Defer it until the model has seen the
+query.
+
+7
+00:00:29.956 --> 00:00:36.682
+Omni-modal LLMs such as Qwen2.5-Omni
+listen and watch at the same time.
+
+8
+00:00:36.902 --> 00:00:37.347
+Audio,
+
+9
+00:00:37.347 --> 00:00:43.276
+video frames and the text query are all
+turned into tokens and concatenated into
+
+10
+00:00:43.276 --> 00:00:44.610
+one long sequence.
+
+11
+00:00:45.210 --> 00:00:46.784
+That length is the problem.
+
+12
+00:00:47.004 --> 00:00:50.895
+During prefill, every decoder layer
+processes every token,
+
+13
+00:00:50.895 --> 00:00:55.189
+and attention cost grows quadratically
+with the sequence length.
+
+14
+00:00:55.409 --> 00:01:00.756
+After prefill, the keys and values of all
+those tokens stay in the KV cache,
+
+15
+00:01:00.756 --> 00:01:05.752
+so every decoding step attends to the full
+cache and memory stays high.
+
+16
+00:01:06.352 --> 00:01:09.843
+Token compression removes tokens to cut
+this cost.
+
+17
+00:01:10.063 --> 00:01:15.072
+Existing omni-modal methods prune before
+the LLM or inside it,
+
+18
+00:01:15.072 --> 00:01:20.888
+but which modality to preserve at each
+stage remains largely unexplored.
+
+19
+00:01:21.108 --> 00:01:24.387
+So our question is: which tokens can go,
+and when?
+
+20
+00:01:25.587 --> 00:01:29.723
+Our first observation is about what a
+single token is worth.
+
+21
+00:01:29.943 --> 00:01:33.053
+We measure two things on AVUT and
+WorldSense.
+
+22
+00:01:33.653 --> 00:01:35.600
+First, prediction sensitivity.
+
+23
+00:01:35.820 --> 00:01:40.955
+We replace a block of tokens with its mean
+embedding, re-run the decoder,
+
+24
+00:01:40.955 --> 00:01:46.512
+and measure how far the answer
+distribution moves: the KL divergence per
+token.
+
+25
+00:01:46.732 --> 00:01:53.246
+Masking an audio token changes the
+prediction about 9.8 times more than
+masking a
+
+26
+00:01:53.246 --> 00:01:54.210
+video token.
+
+27
+00:01:54.810 --> 00:01:59.176
+Second, representational diversity,
+measured by effective rank.
+
+28
+00:01:59.396 --> 00:02:05.655
+Audio is about 1.7 times higher, which
+means video tokens are more redundant.
+
+29
+00:02:06.255 --> 00:02:09.487
+These are proxy measurements of per-token
+utility,
+
+30
+00:02:09.487 --> 00:02:11.814
+not a direct measure of information.
+
+31
+00:02:12.034 --> 00:02:18.328
+But both point the same way, and audio is
+also cheap: roughly 25 tokens per second.
+
+32
+00:02:18.548 --> 00:02:22.317
+So under a fixed budget we keep audio
+before the LLM,
+
+33
+00:02:22.317 --> 00:02:24.592
+and take the savings from video.
+
+34
+00:02:25.792 --> 00:02:30.325
+The second observation is about how
+pre-LLM compression can fail.
+
+35
+00:02:30.545 --> 00:02:34.700
+Take this query: who shouts 'Watch out!'
+before the cyclist stops?
+
+36
+00:02:34.920 --> 00:02:39.999
+The answer depends on a brief shout in the
+audio, and on the frames right around it.
+
+37
+00:02:40.599 --> 00:02:46.592
+Before the LLM, audio, video and the query
+have not been jointly contextualized,
+
+38
+00:02:46.592 --> 00:02:49.439
+so relevance estimates are incomplete.
+
+39
+00:02:49.659 --> 00:02:51.103
+Two things can go wrong.
+
+40
+00:02:51.703 --> 00:02:56.682
+First, if we prune audio early, we may
+remove exactly that short shout:
+
+41
+00:02:56.682 --> 00:02:58.856
+compact but important evidence.
+
+42
+00:02:59.456 --> 00:03:02.850
+Second, if we match audio and video token
+by token,
+
+43
+00:03:02.850 --> 00:03:06.511
+similar-looking content at different times
+gets linked.
+
+44
+00:03:06.731 --> 00:03:10.559
+Here audio events are matched to
+temporally distant frames,
+
+45
+00:03:10.559 --> 00:03:12.959
+and local temporal alignment is lost.
+
+46
+00:03:13.179 --> 00:03:18.075
+Neighbouring audio and video are
+informative when they change together
+within a
+
+47
+00:03:18.075 --> 00:03:18.880
+short window,
+
+48
+00:03:18.880 --> 00:03:21.235
+and pointwise similarity ignores that.
+
+49
+00:03:22.435 --> 00:03:27.831
+So our key idea is that compression should
+depend on both the stage and the
+
+50
+00:03:27.831 --> 00:03:28.478
+modality,
+
+51
+00:03:28.478 --> 00:03:33.802
+because the criterion for token relevance
+changes across the LLM boundary.
+
+52
+00:03:34.402 --> 00:03:38.739
+Before the LLM, we only have
+modality-specific features.
+
+53
+00:03:38.959 --> 00:03:44.046
+There we preserve all audio, and compress
+the more redundant video stream,
+
+54
+00:03:44.046 --> 00:03:46.659
+guided by local audio–visual dynamics.
+
+55
+00:03:47.259 --> 00:03:51.210
+Inside the LLM, the tokens are
+query-conditioned.
+
+56
+00:03:51.430 --> 00:03:54.533
+Relevance can now be assessed more
+reliably,
+
+57
+00:03:54.533 --> 00:03:58.625
+so we prune low-relevance audio and video
+tokens together,
+
+58
+00:03:58.625 --> 00:04:01.023
+and remove their KV-cache entries.
+
+59
+00:04:01.243 --> 00:04:04.200
+This is what we mean by deferred audio
+pruning.
+
+60
+00:04:04.800 --> 00:04:07.773
+On the earlier example, the shout is
+preserved,
+
+61
+00:04:07.773 --> 00:04:12.137
+and the frames that co-occur with the
+audio events keep their tokens.
+
+62
+00:04:13.337 --> 00:04:15.773
+Stage one runs before the LLM.
+
+63
+00:04:15.993 --> 00:04:20.882
+Audio is kept entirely as guidance; all
+compression here is on video.
+
+64
+00:04:21.482 --> 00:04:23.032
+First, local alignment.
+
+65
+00:04:23.252 --> 00:04:28.964
+We pool the visual tokens of each frame,
+resample audio onto the frame axis,
+
+66
+00:04:28.964 --> 00:04:35.127
+and compute linear CKA between audio and
+visual embeddings inside a sliding window
+
+67
+00:04:35.127 --> 00:04:36.330
+of three frames.
+
+68
+00:04:36.550 --> 00:04:41.055
+A high score means the two modalities
+change together in that window,
+
+69
+00:04:41.055 --> 00:04:43.405
+not just that two tokens look alike.
+
+70
+00:04:44.005 --> 00:04:45.106
+Second, a gate.
+
+71
+00:04:45.326 --> 00:04:48.958
+A short window can miss temporally offset
+correspondence,
+
+72
+00:04:48.958 --> 00:04:51.635
+such as narration that precedes an action.
+
+73
+00:04:51.855 --> 00:04:56.143
+So when the clip's mean CKA is at or below
+a threshold,
+
+74
+00:04:56.143 --> 00:05:00.120
+we blend in a direct audio–visual
+similarity score.
+
+75
+00:05:00.720 --> 00:05:05.591
+Frames with stronger local alignment then
+receive more visual tokens.
+
+76
+00:05:06.791 --> 00:05:07.878
+Next, budgets.
+
+77
+00:05:08.098 --> 00:05:13.829
+We segment the video by frame continuity
+and score each segment by query relevance.
+
+78
+00:05:14.049 --> 00:05:18.733
+The visual budget then goes to frames in
+proportion to the gated score.
+
+79
+00:05:19.333 --> 00:05:20.947
+Finally, token selection.
+
+80
+00:05:21.167 --> 00:05:24.158
+In each segment the first frame is the
+anchor,
+
+81
+00:05:24.158 --> 00:05:29.295
+where density-aware farthest-point
+sampling keeps a diverse, high-coverage
+set.
+
+82
+00:05:29.515 --> 00:05:34.537
+For the other frames we keep the tokens
+least similar to the anchor at the same
+
+83
+00:05:34.537 --> 00:05:35.110
+position,
+
+84
+00:05:35.110 --> 00:05:38.670
+so new content survives and repeated
+content is dropped.
+
+85
+00:05:39.270 --> 00:05:44.387
+Everything reuses cached backbone
+embeddings; there is no auxiliary encoder.
+
+86
+00:05:45.587 --> 00:05:49.044
+Stage two is where audio pruning finally
+happens.
+
+87
+00:05:49.264 --> 00:05:54.470
+Pre-LLM features do not contain
+query-conditioned multimodal context,
+
+88
+00:05:54.470 --> 00:05:59.827
+so we wait until the decoder has
+integrated audio, video and the query.
+
+89
+00:06:00.427 --> 00:06:05.802
+Starting from the middle layer, layer 14
+on the 7B model and 18 on 3B,
+
+90
+00:06:05.802 --> 00:06:12.023
+we score every cached multimodal token by
+the attention it receives from the last
+
+91
+00:06:12.023 --> 00:06:12.945
+query token,
+
+92
+00:06:12.945 --> 00:06:14.481
+averaged over heads.
+
+93
+00:06:14.701 --> 00:06:17.107
+This needs no additional forward pass.
+
+94
+00:06:17.707 --> 00:06:21.808
+At each pruning layer we keep the top
+one-minus-P fraction,
+
+95
+00:06:21.808 --> 00:06:24.449
+where P is 10 or 15 percent per layer,
+
+96
+00:06:24.449 --> 00:06:28.480
+and remove the rest together with their
+key–value entries.
+
+97
+00:06:28.700 --> 00:06:31.145
+So the sequence shrinks step by step,
+
+98
+00:06:31.145 --> 00:06:36.168
+which reduces attention computation in
+later layers and throughout decoding.
+
+99
+00:06:36.768 --> 00:06:43.360
+At the 25 percent tier, only 5.6 percent
+of the tokens remain at the end of
+prefill.
+
+100
+00:06:43.580 --> 00:06:46.928
+The bars on the right are a schematic, not
+measured data.
+
+101
+00:06:48.128 --> 00:06:52.627
+Here are the main results on
+Qwen2.5-Omni-7B.
+
+102
+00:06:52.847 --> 00:06:57.861
+We compare training-free compressors at
+matched prefill-FLOPs tiers:
+
+103
+00:06:57.861 --> 00:07:01.474
+35 percent and 25 percent of the
+full-token cost.
+
+104
+00:07:01.694 --> 00:07:07.638
+The bars show average accuracy over four
+benchmarks, AVUT, WorldSense,
+
+105
+00:07:07.638 --> 00:07:12.732
+Video-MME and DailyOmni, relative to the
+uncompressed model.
+
+106
+00:07:13.332 --> 00:07:15.587
+At the 35 percent tier,
+
+107
+00:07:15.587 --> 00:07:23.624
+A-PACK retains 98.8 percent of full-token
+accuracy while reducing prefill FLOPs by
+
+108
+00:07:23.624 --> 00:07:25.290
+about 66 percent;
+
+109
+00:07:25.290 --> 00:07:28.721
+the next best, OmniZip, is at 97.0.
+
+110
+00:07:29.321 --> 00:07:35.734
+At the more aggressive 25 percent tier,
+A-PACK retains 97.0 percent,
+
+111
+00:07:35.734 --> 00:07:38.658
+while the next best is at 92.8.
+
+112
+00:07:38.878 --> 00:07:44.254
+That tier corresponds to about a 78
+percent reduction in prefill FLOPs,
+
+113
+00:07:44.254 --> 00:07:49.100
+and only 5.6 percent of the tokens remain
+at the end of prefill.
+
+114
+00:07:49.700 --> 00:07:54.047
+The gains over OmniZip are largest on AVUT
+and DailyOmni,
+
+115
+00:07:54.047 --> 00:07:59.004
+which supports using preserved audio to
+guide visual compression.
+
+116
+00:07:59.224 --> 00:08:06.198
+The 3B model shows the same trend, with
+97.2 and 95.5 percent.
+
+117
+00:08:06.798 --> 00:08:11.359
+Two baselines ran out of memory on
+Video-MME, so their averages,
+
+118
+00:08:11.359 --> 00:08:14.780
+marked with a dagger, are over three
+benchmarks.
+
+119
+00:08:15.000 --> 00:08:19.035
+Per-benchmark numbers are in the results
+table on the project page.
+
+120
+00:08:20.235 --> 00:08:21.288
+Two ablations.
+
+121
+00:08:21.508 --> 00:08:26.670
+On the left, we fix the total token budget
+and vary how much audio is kept.
+
+122
+00:08:26.890 --> 00:08:30.844
+Accuracy rises monotonically on both
+benchmarks:
+
+123
+00:08:30.844 --> 00:08:37.187
+going from 20 to 80 percent audio kept
+improves relative accuracy by about 10
+
+124
+00:08:37.187 --> 00:08:40.812
+percent on AVUT and 8 percent on
+WorldSense.
+
+125
+00:08:41.032 --> 00:08:44.315
+So even on the comparatively visual
+WorldSense,
+
+126
+00:08:44.315 --> 00:08:49.414
+audio acts as useful guidance rather than
+competing for the token budget.
+
+127
+00:08:50.014 --> 00:08:53.625
+On the right, we replace each stage with
+random selection.
+
+128
+00:08:53.845 --> 00:08:59.792
+A-PACK's pre-LLM selection with a random
+inner stage scores higher than random
+
+129
+00:08:59.792 --> 00:09:03.299
+pre-LLM selection with A-PACK's inner
+pruning,
+
+130
+00:09:03.299 --> 00:09:07.568
+so the pre-LLM stage provides most of the
+accuracy gain.
+
+131
+00:09:07.788 --> 00:09:13.660
+The query-aware inner stage recovers the
+remaining performance and reduces the
+
+132
+00:09:13.660 --> 00:09:15.166
+later sequence cost:
+
+133
+00:09:15.166 --> 00:09:18.102
+32.4 percent of the full prefill FLOPs.
+
+134
+00:09:18.702 --> 00:09:27.432
+Using A-PACK in both stages is best: 64.2
+on AVUT, against 64.5 for the full model.
+
+135
+00:09:28.632 --> 00:09:30.737
+Is local alignment really needed?
+
+136
+00:09:30.957 --> 00:09:35.996
+Here everything in the compressor is
+fixed, and only the alignment scorer
+changes.
+
+137
+00:09:36.596 --> 00:09:42.380
+Panel b is static cosine similarity
+between audio and video tokens over time.
+
+138
+00:09:42.600 --> 00:09:46.945
+It assigns high similarity to pairs that
+are far apart in time:
+
+139
+00:09:46.945 --> 00:09:48.393
+the vertical stripes.
+
+140
+00:09:48.613 --> 00:09:55.009
+Panel c is our gated local CKA:
+correspondence is concentrated near the
+diagonal,
+
+141
+00:09:55.009 --> 00:09:57.773
+where audio and video are co-timed.
+
+142
+00:09:58.373 --> 00:10:05.053
+Quantitatively, on AVHBench, an
+audio–visual hallucination benchmark,
+
+143
+00:10:05.053 --> 00:10:12.604
+gated CKA improves recall by 2.5 points
+and F1 by 0.9 points over audio–visual
+
+144
+00:10:12.604 --> 00:10:13.281
+cosine.
+
+145
+00:10:13.501 --> 00:10:16.371
+On WorldSense it reaches 46.2 percent,
+
+146
+00:10:16.371 --> 00:10:20.297
+the best among the scoring alternatives we
+compared,
+
+147
+00:10:20.297 --> 00:10:24.601
+and it is higher than static cosine in all
+eight domains.
+
+148
+00:10:24.821 --> 00:10:31.956
+A paired exact McNemar test on the same
+questions gives p equal to 0.0117.
+
+149
+00:10:32.556 --> 00:10:36.056
+So temporal locality is a useful selection
+signal.
+
+150
+00:10:37.256 --> 00:10:42.263
+Finally, efficiency, on the 7B model at
+the 25 percent tier.
+
+151
+00:10:42.483 --> 00:10:44.635
+A-PACK saves cost in two places.
+
+152
+00:10:45.235 --> 00:10:50.461
+During prefill, stage one shortens the
+sequence that enters the LLM,
+
+153
+00:10:50.461 --> 00:10:54.535
+and stage two keeps shrinking it in the
+upper layers:
+
+154
+00:10:54.535 --> 00:10:57.379
+up to 78 percent fewer prefill FLOPs.
+
+155
+00:10:57.599 --> 00:11:01.215
+On the longest WorldSense clips, in panel
+a,
+
+156
+00:11:01.215 --> 00:11:05.981
+time to first token is 1.97 times faster
+than Full Tokens,
+
+157
+00:11:05.981 --> 00:11:10.255
+and our preprocessing takes about half of
+OmniZip's.
+
+158
+00:11:10.855 --> 00:11:14.002
+Because pruned tokens also leave the KV
+cache,
+
+159
+00:11:14.002 --> 00:11:16.875
+every decoding step reads a shorter cache.
+
+160
+00:11:17.095 --> 00:11:21.684
+In panel b, A-PACK decodes 36.8 tokens per
+second,
+
+161
+00:11:21.684 --> 00:11:26.365
+2.12 times Full Tokens and ahead of every
+baseline.
+
+162
+00:11:26.965 --> 00:11:34.055
+On AVUT, this is 1.94 times faster
+prefill, 2.05 times end to end,
+
+163
+00:11:34.055 --> 00:11:36.419
+and the lowest memory.
+
+164
+00:11:37.619 --> 00:11:38.587
+To summarize.
+
+165
+00:11:39.187 --> 00:11:39.648
+First,
+
+166
+00:11:39.648 --> 00:11:46.037
+audio tokens show higher per-token
+prediction sensitivity and diversity than
+video,
+
+167
+00:11:46.037 --> 00:11:51.655
+so we keep audio before the LLM and prune
+it only after query-conditioned
+
+168
+00:11:51.655 --> 00:11:53.195
+interactions emerge.
+
+169
+00:11:53.795 --> 00:11:58.611
+Second, local audio–visual dynamics,
+measured with windowed CKA,
+
+170
+00:11:58.611 --> 00:12:03.654
+are a stronger cue for visual selection
+than token-wise similarity.
+
+171
+00:12:04.254 --> 00:12:04.746
+Third,
+
+172
+00:12:04.746 --> 00:12:11.319
+progressive query-aware pruning inside the
+LLM removes low-relevance tokens with
+
+173
+00:12:11.319 --> 00:12:13.209
+their KV-cache entries:
+
+174
+00:12:13.209 --> 00:12:19.535
+up to 78 percent fewer prefill FLOPs while
+retaining 97 percent of full-token
+
+175
+00:12:19.535 --> 00:12:20.274
+accuracy.
+
+176
+00:12:20.874 --> 00:12:21.902
+As a limitation,
+
+177
+00:12:21.902 --> 00:12:26.784
+aggressive compression may still affect
+fine-grained or long-range evidence.
+
+178
+00:12:27.384 --> 00:12:28.668
+Thank you for watching.
+
+179
+00:12:28.888 --> 00:12:32.688
+The paper and the full results are linked
+on the project page.

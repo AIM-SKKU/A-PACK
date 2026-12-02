@@ -1,0 +1,211 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:08.350
+This is A-PACK, our AAAI 2027 paper on
+deferred audio pruning for omni-modal
+LLMs.
+
+2
+00:00:08.950 --> 00:00:14.327
+It is training-free, and its idea fits in
+one line: do not prune audio early;
+
+3
+00:00:14.327 --> 00:00:17.400
+defer it until the model has seen the
+query.
+
+4
+00:00:18.600 --> 00:00:25.300
+Omni-modal LLMs turn audio, video frames
+and the query into one long token
+sequence.
+
+5
+00:00:25.900 --> 00:00:28.272
+Prefill cost grows with that length,
+
+6
+00:00:28.272 --> 00:00:31.435
+and every decoding step reads the full KV
+cache.
+
+7
+00:00:32.035 --> 00:00:34.278
+Token compression cuts this cost,
+
+8
+00:00:34.278 --> 00:00:39.172
+but which modality to preserve at each
+stage remains largely unexplored.
+
+9
+00:00:40.372 --> 00:00:41.836
+First observation:
+
+10
+00:00:41.836 --> 00:00:48.423
+masking an audio token changes the
+prediction about 9.8 times more than
+masking a
+
+11
+00:00:48.423 --> 00:00:49.399
+video token,
+
+12
+00:00:49.399 --> 00:00:55.010
+and audio representations have about 1.7
+times higher effective rank.
+
+13
+00:00:55.610 --> 00:00:59.284
+So under a fixed budget we keep audio
+before the LLM,
+
+14
+00:00:59.284 --> 00:01:01.502
+and take the savings from video.
+
+15
+00:01:02.702 --> 00:01:06.516
+Second, compressing before the LLM can
+drop a brief cue,
+
+16
+00:01:06.516 --> 00:01:08.492
+like a shout of 'Watch out!',
+
+17
+00:01:08.492 --> 00:01:12.306
+and token-wise matching links moments far
+apart in time.
+
+18
+00:01:12.906 --> 00:01:18.442
+So compression should depend on the stage
+and the modality: before the LLM,
+
+19
+00:01:18.442 --> 00:01:22.132
+keep all audio and compress video; inside
+the LLM,
+
+20
+00:01:22.132 --> 00:01:26.561
+prune audio and video together once the
+query has been read.
+
+21
+00:01:27.761 --> 00:01:33.445
+Stage one computes linear CKA between
+audio and visual embeddings in a sliding
+
+22
+00:01:33.445 --> 00:01:35.121
+window of three frames.
+
+23
+00:01:35.721 --> 00:01:39.945
+Frames whose two streams change together
+receive more visual tokens,
+
+24
+00:01:39.945 --> 00:01:43.237
+and an anchor-based selection drops
+repeated content.
+
+25
+00:01:44.437 --> 00:01:48.138
+Stage two starts from layer 14 on the 7B
+model.
+
+26
+00:01:48.738 --> 00:01:54.102
+Each cached multimodal token is scored by
+the attention it receives from the last
+
+27
+00:01:54.102 --> 00:01:54.896
+query token,
+
+28
+00:01:54.896 --> 00:01:59.597
+and the lowest-scoring tokens are removed
+with their key–value entries,
+
+29
+00:01:59.597 --> 00:02:00.590
+layer by layer.
+
+30
+00:02:01.190 --> 00:02:07.549
+At the 25 percent tier, only 5.6 percent
+of the tokens remain at the end of
+prefill.
+
+31
+00:02:08.749 --> 00:02:13.538
+On Qwen2.5-Omni-7B, at matched
+prefill-FLOPs tiers,
+
+32
+00:02:13.538 --> 00:02:20.488
+A-PACK retains 98.8 percent of full-token
+accuracy at the 35 percent tier,
+
+33
+00:02:20.488 --> 00:02:24.244
+and 97.0 percent at the 25 percent tier,
+
+34
+00:02:24.244 --> 00:02:28.752
+the highest average among the evaluated
+methods.
+
+35
+00:02:29.352 --> 00:02:31.691
+The 3B model shows the same trend.
+
+36
+00:02:32.891 --> 00:02:37.195
+It is also efficient: up to 78 percent
+fewer prefill FLOPs.
+
+37
+00:02:37.795 --> 00:02:40.489
+On the longest WorldSense clips,
+
+38
+00:02:40.489 --> 00:02:45.372
+time to first token is 1.97 times faster
+than Full Tokens,
+
+39
+00:02:45.372 --> 00:02:48.235
+and decoding is 2.12 times faster.
+
+40
+00:02:48.835 --> 00:02:55.503
+On AVUT, end-to-end inference is 2.05
+times faster, with the lowest memory.
+
+41
+00:02:56.703 --> 00:02:59.823
+To summarize: keep audio before the LLM,
+
+42
+00:02:59.823 --> 00:03:03.567
+compress video with local audio–visual
+dynamics,
+
+43
+00:03:03.567 --> 00:03:08.793
+and prune both inside the LLM together
+with their KV-cache entries.
+
+44
+00:03:09.393 --> 00:03:12.628
+The paper and the full results are on the
+project page.

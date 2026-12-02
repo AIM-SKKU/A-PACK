@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Keep audio before the LLM, prune audio and video inside it. A training-free compressor that keeps 97.0% of full-token accuracy with about 78% fewer prefill FLOPs on Qwen2.5-Omni-7B.">
+  <!-- social-meta:start -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deferred Audio Pruning with Local Audio–Visual Dynamics for Omni-LLMs">
+  <meta property="og:description" content="Keep audio before the LLM, prune audio and video inside it. A training-free compressor that keeps 97.0% of full-token accuracy with about 78% fewer prefill FLOPs on Qwen2.5-Omni-7B.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Deferred Audio Pruning with Local Audio–Visual Dynamics for Omni-LLMs">
+  <meta name="twitter:description" content="Keep audio before the LLM, prune audio and video inside it. A training-free compressor that keeps 97.0% of full-token accuracy with about 78% fewer prefill FLOPs on Qwen2.5-Omni-7B.">
+  <meta name="twitter:image" content="assets/og-image.png">
+  <!-- social-meta:end -->
+  <meta name="theme-color" content="#ffffff">
+  <title>Deferred Audio Pruning with Local Audio–Visual Dynamics for Omni-LLMs · AIM Lab</title>
+  <link rel="preload" href="assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="paper.js?v=apack1"></script>
+  <script src="assets/icons/apack-icons.js?v=apack1"></script>
+  <script src="theme.js?v=apack1"></script>
+  <link rel="stylesheet" href="style.css?v=apack1">
+  <script src="layout.js?v=apack1" defer></script>
+  <script src="page.js?v=apack1" defer></script>
+</head>
+<body>
+  <div id="paper-page"></div>
+  <noscript>
+    <main class="noscript-fallback">
+      <header class="masthead container">
+        <h1>Deferred Audio Pruning with Local Audio–Visual Dynamics for Omni-LLMs</h1>
+        <p class="subtitle">Keep audio before the LLM, prune audio and video inside it. A training-free compressor that keeps 97.0% of full-token accuracy with about 78% fewer prefill FLOPs on Qwen2.5-Omni-7B.</p>
+        <p class="authors"><span><a href="https://yooonlee.github.io/">Kyeongyoon Lee</a><sup>1</sup></span> <span><a href="https://redleaf-kim.github.io/">Hongyeob Kim</a><sup>2</sup></span> <span><a href="https://lotusroot-kim.github.io/research_homepage">Youngeun Kim</a><sup>3</sup></span> <span><a href="https://www.csehong.com/">Sungeun Hong</a><sup>2*</sup></span></p>
+        <p class="affiliations"><span><sup>1</sup> Department of Immersive Media Engineering, Sungkyunkwan University</span> <span><sup>2</sup> Department of Artificial Intelligence Convergence, Sungkyunkwan University</span> <span><sup>3</sup> School of Electrical Engineering, Korea University</span></p>
+        <p class="notes">* Corresponding author</p>
+        <p class="venue"><span class="venue-name"><b>AAAI</b><span class="venue-year">2027</span></span></p>
+        <nav class="resources" aria-label="Paper resources"><button class="resource" type="button" disabled>Paper<small>Soon</small></button><button class="resource" type="button" disabled>Code<small>Soon</small></button></nav>
+      </header>
+      <section class="paper-section reading" id="abstract"><h2 class="section-title">Abstract</h2><p>Omni-modal LLMs jointly process audio, video, and text, but long multimodal sequences incur substantial prefill and KV-cache costs. Existing omni-modal compression methods prune tokens before or inside the LLM, leaving modality-specific compression across the LLM boundary underexplored. We propose A-PACK, a two-stage framework that defers audio pruning until query-conditioned multimodal interactions emerge. Our analysis shows that audio exhibits higher per-token prediction sensitivity and representational diversity than video. We further find that local audio–visual dynamics provide a more effective cue for visual selection than token-wise matching. We therefore preserve audio and compress video with local dynamics before the LLM, then progressively prune low-relevance audio and visual tokens and their KV-cache entries inside the LLM. Across four benchmarks on Qwen2.5-Omni-7B/3B, A-PACK achieves the strongest average performance among the evaluated prior methods while reducing prefill FLOPs by up to 78% and improving decoding throughput by up to 2.12×.</p></section>
+      <div class="reading"><p class="noscript-notice">JavaScript is disabled. Showing a static summary of the paper; enable JavaScript for interactive figures, tables, and media.</p></div>
+    </main>
+  </noscript>
+</body>
+</html>

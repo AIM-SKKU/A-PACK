@@ -1,0 +1,217 @@
+{
+ "assets/figures/fig1a-example-query.webp": {
+  "source": "assets_build/fig1a-example-query.webp",
+  "sha256": "6a1a41fd28909b918c2cdeebd2819b743bd509df1841dc0786ff726b606a5bc7",
+  "bytes": 75928
+ },
+ "assets/figures/fig1b-early-pruning.webp": {
+  "source": "assets_build/fig1b-early-pruning.webp",
+  "sha256": "6e677f9627e382bddc1087d105dffcfe6c918fe3266edb6c82aa4eec5ed89562",
+  "bytes": 79618
+ },
+ "assets/figures/fig1c-a-pack.webp": {
+  "source": "assets_build/fig1c-a-pack.webp",
+  "sha256": "5225fabf499bce53048aec7b9edd7a6afe8593649562d82de9e0aeaa17e40206",
+  "bytes": 86182
+ },
+ "assets/figures/fig2a-token-importance.webp": {
+  "source": "assets_build/fig2a-token-importance.webp",
+  "sha256": "e1ccd82b771a8548cae85c55a1210cf6b87aa6db6b8a5ae1bb675becbc26f478",
+  "bytes": 23096
+ },
+ "assets/figures/fig2b-token-diversity.webp": {
+  "source": "assets_build/fig2b-token-diversity.webp",
+  "sha256": "87f0ae42446b725792f3f09a550cf78ab097f31a95b155a55595007b6533fe56",
+  "bytes": 26564
+ },
+ "assets/figures/fig3-overview.webp": {
+  "source": "assets_build/fig3-overview.webp",
+  "sha256": "9bc7ab122a383c114146810345623265fd5e5206f5a1b64ace50d4745908a62e",
+  "bytes": 210568
+ },
+ "assets/figures/fig4a-ttft.webp": {
+  "source": "assets_build/fig4a-ttft.webp",
+  "sha256": "70bfd88443f4a78fd49ac3b6f02bb8e06058f0d9f7e2d439d5fa87143acec370",
+  "bytes": 45590
+ },
+ "assets/figures/fig4b-decoding.webp": {
+  "source": "assets_build/fig4b-decoding.webp",
+  "sha256": "101befc8c6f15513d28b0732aec0d6b69055060fbd95c1b6f37f3118b936c02c",
+  "bytes": 25328
+ },
+ "assets/figures/fig5-prefill.webp": {
+  "source": "assets_build/fig5-prefill.webp",
+  "sha256": "ad455c3681a80c8acaad0f3a50f13679a4de6a710ce15adec363dbf78fdb7ea9",
+  "bytes": 42540
+ },
+ "assets/figures/fig6a-audio-kept-ratio.webp": {
+  "source": "assets_build/fig6a-audio-kept-ratio.webp",
+  "sha256": "05be4908109c6aa993de95f64438d62ba21e65715b954cd62e37edf2a763c481",
+  "bytes": 36382
+ },
+ "assets/figures/fig6b-window-size.webp": {
+  "source": "assets_build/fig6b-window-size.webp",
+  "sha256": "0ae8fa3eeeaf71f14ba8b4f905421255f6a27c34e9a9f593759d210ba81b102f",
+  "bytes": 35438
+ },
+ "assets/figures/fig6c-cka-weight.webp": {
+  "source": "assets_build/fig6c-cka-weight.webp",
+  "sha256": "81aa9e3afd10bbb79f9985898fdde40e8856505a3bbceb4b172a159d9e4fa31f",
+  "bytes": 34382
+ },
+ "assets/figures/fig7a-local-window-mask.webp": {
+  "source": "assets_build/fig7a-local-window-mask.webp",
+  "sha256": "636dece15945808a320cafa27a3ff750f770787fe3691c72d4c09e7dd13216ab",
+  "bytes": 12746
+ },
+ "assets/figures/fig7b-static-cosine.webp": {
+  "source": "assets_build/fig7b-static-cosine.webp",
+  "sha256": "878a6539b6a4eb2d7f284419b6b4c64c1660c4ba7ce5e9d332d32036d9c7f44b",
+  "bytes": 18572
+ },
+ "assets/figures/fig7c-gated-cka.webp": {
+  "source": "assets_build/fig7c-gated-cka.webp",
+  "sha256": "45818044d52c93645acce7abdd0da87fc0691c2066738cdb7ce2d2cdc479f8af",
+  "bytes": 11168
+ },
+ "assets/figures/fig7d-domains.webp": {
+  "source": "assets_build/fig7d-domains.webp",
+  "sha256": "cfd925d66a5d1900f957369373b2a8a156f01b9c71057fc7c4285c83143cdd3c",
+  "bytes": 28120
+ },
+ "assets/figures/chart-avg-accuracy-7b.webp": {
+  "source": "assets_build/chart-avg-accuracy-7b.webp",
+  "sha256": "ab2a9a427f2a7ada87f51512e96f841dd362be8833ed76b0c3992bdba28bf75e",
+  "bytes": 65628
+ },
+ "assets/figures/chart-avg-accuracy-7b-dark.webp": {
+  "source": "assets_build/chart-avg-accuracy-7b-dark.webp",
+  "sha256": "fbc738c6fad9cfb94bc3a74e00be31edad658c793007d73df40cc6d0edbcd537",
+  "bytes": 62310
+ },
+ "assets/figures/chart-avg-accuracy-7b-mobile.webp": {
+  "source": "assets_build/chart-avg-accuracy-7b-mobile.webp",
+  "sha256": "0e6edc290d8af47d2ff696dcdbcc251fe256262488ea8449d009f94d1cd63c5d",
+  "bytes": 66696
+ },
+ "assets/figures/chart-avg-accuracy-7b-mobile-dark.webp": {
+  "source": "assets_build/chart-avg-accuracy-7b-mobile-dark.webp",
+  "sha256": "4d3d03d00b48e6b710484b0bc24dc7d6544897591116ee7826a7b8e4aafd09cf",
+  "bytes": 63448
+ },
+ "assets/figures/fig1b-pad.webp": {
+  "source": "assets_build/fig1b-early-pruning.webp",
+  "sha256": "5b506878f9058054f2cb3c7ace8517835ef98bc6a1258a2e6bf6319fb5be6d1e",
+  "bytes": 68662,
+  "note": "padded to a transparent 16:9 canvas for the hero comparison slider"
+ },
+ "assets/figures/fig1c-pad.webp": {
+  "source": "assets_build/fig1c-a-pack.webp",
+  "sha256": "067a9a304003c9066772c731279d105a221d1286d2f69dcc8450a589f17f2a93",
+  "bytes": 76530,
+  "note": "padded to a transparent 16:9 canvas for the hero comparison slider"
+ },
+ "assets/figures/fig7abc-row.webp": {
+  "source": "assets_build/fig7a-local-window-mask.webp + assets_build/fig7b-static-cosine.webp + assets_build/fig7c-gated-cka.webp + assets_build/fig7c-colorbar.webp",
+  "sha256": "998d4cd1cebae4c77eef9e53bc8f75f2ed55e8379b8362163dcd39a8147b52d5",
+  "bytes": 60632,
+  "note": "panels placed side by side for the page"
+ },
+ "assets/videos/motivation_loop.mp4": {
+  "source": "videos/out/motivation_loop.mp4",
+  "sha256": "2c808a6939b63059f89de2e8c6d116ed8e03d55cfe65e1cc9985e79cbda11b72",
+  "bytes": 2057597
+ },
+ "assets/videos/motivation_poster.webp": {
+  "source": "videos/out/motivation_poster.webp",
+  "sha256": "4d826759d9d3b945929e53d0a52cddae049f9ed282e899b6ccfc118d39ca37b4",
+  "bytes": 47834
+ },
+ "assets/videos/motivation_narrated.mp4": {
+  "source": "videos/out/motivation_narrated.mp4",
+  "sha256": "8d5251c0e79ed3e994aeff8c6f5b46fbfba1dbd7c9386fb8904c1772936d289f",
+  "bytes": 4107917
+ },
+ "assets/videos/motivation_narrated.vtt": {
+  "source": "videos/out/motivation_narrated.vtt",
+  "sha256": "12369f6892cb7afc73bad5d55880f090b0c1634c59ce4aff1bdb2aae94e49788",
+  "bytes": 1009
+ },
+ "assets/videos/method_loop.mp4": {
+  "source": "videos/out/method_loop.mp4",
+  "sha256": "f75e8574f78fbb6aef3898fa9dfbd7ab9014dabd69ad0d1fcba3d9a59d1ffed0",
+  "bytes": 547147
+ },
+ "assets/videos/method_loop_poster.webp": {
+  "source": "videos/out/method_loop_poster.webp",
+  "sha256": "c94690caecf4de0ef2952a7a7c153522c8e7b1e8c393777d57040d32a483366f",
+  "bytes": 22796
+ },
+ "assets/videos/method_narrated.mp4": {
+  "source": "videos/out/method_narrated.mp4",
+  "sha256": "886498a31a958f79f6dbada4ff07d8a2f2c2143652972a4f40bbd3ab53681c88",
+  "bytes": 4408507
+ },
+ "assets/videos/method_narrated.vtt": {
+  "source": "videos/out/method_narrated.vtt",
+  "sha256": "c8b010b2d4277b025eaa86f1e9cab4db9bf0aa11f1f730b9f3b944117c604a25",
+  "bytes": 1474
+ },
+ "assets/videos/method_poster.webp": {
+  "source": "videos/out/method_poster_shot6.webp",
+  "sha256": "fbd8d637a632bb5cd41d9a82604730f6262aabaf8a10d076864969f8b83c2058",
+  "bytes": 75062
+ },
+ "assets/videos/apack_talk_1080p.mp4": {
+  "source": "videos/V1_talk/apack_talk_1080p.mp4",
+  "sha256": "630440b9af172c5f1e090623649541fcf361d1b88342235daf9a1eea27c3fd9a",
+  "bytes": 22757805
+ },
+ "assets/videos/apack_talk_captions.vtt": {
+  "source": "videos/V1_talk/apack_talk_captions.vtt",
+  "sha256": "2818c3bf650233a11fd2bccf349ec2bd579beb605e7550358e1e53dbf6f8b7ab",
+  "bytes": 15774
+ },
+ "assets/videos/apack_talk_chapters.vtt": {
+  "source": "videos/V1_talk/apack_talk_chapters.vtt",
+  "sha256": "1aa5d7b3e9438b6ab41876f27f1c3eb93ec9af3a8c9da6db06b66e46e758bd5f",
+  "bytes": 964
+ },
+ "assets/videos/apack_talk_poster.webp": {
+  "source": "videos/V1_talk/apack_talk_poster.webp",
+  "sha256": "1834681eba9f9f664f8f4b6644b170c074d637d0184b7ebb7d869e318a1bfe07",
+  "bytes": 43644
+ },
+ "assets/videos/apack_talk_short_1080p.mp4": {
+  "source": "videos/V1_short/apack_talk_short_1080p.mp4",
+  "sha256": "1f37398e06133a3723484fb7d939a602621f80b6439e1a4570f99779b00f7a8c",
+  "bytes": 6641708
+ },
+ "assets/videos/apack_talk_short_captions.vtt": {
+  "source": "videos/V1_short/apack_talk_short_captions.vtt",
+  "sha256": "887715b316afae5542a78ca039f40c83bb46331c967f943a3bc5455e00f62549",
+  "bytes": 3856
+ },
+ "assets/videos/apack_talk_short_chapters.vtt": {
+  "source": "videos/V1_short/apack_talk_short_chapters.vtt",
+  "sha256": "e502095939a41393f6cc715931cb7e46518055f74d5b1c67bd87c0e57de74642",
+  "bytes": 569
+ },
+ "assets/videos/apack_talk_short_poster.webp": {
+  "source": "videos/V1_short/apack_talk_short_poster.webp",
+  "sha256": "1834681eba9f9f664f8f4b6644b170c074d637d0184b7ebb7d869e318a1bfe07",
+  "bytes": 43644
+ },
+ "assets/og-image.png": {
+  "source": "videos/out/motivation_poster.webp",
+  "sha256": "95b5b13167ab6ed772844ba73ab7c55666e594ead087a6dd6b8ba511bff7de41",
+  "bytes": 215522,
+  "note": "1200x630 crop of the motivation-clip poster"
+ },
+ "assets/icons/apack-icons.js": {
+  "source": "icons/sprite.svg",
+  "sha256": "f15ea0a3741c3e4d01f46207fb764b8b0bd424adfbd9c9111bc6ff3804aec814",
+  "bytes": 7795,
+  "note": "17 icons"
+ }
+}
