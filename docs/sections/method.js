@@ -4,7 +4,7 @@ defineSection({
   "blocks": [
     {
       "heading": "Keep audio first. Prune both later.",
-      "text": "Keep all audio and compress video before the LLM; prune both inside it. No training.",
+      "text": "A-PACK keeps all audio and compresses video before the LLM, then prunes both inside it.",
       "loopMedia": {
         "src": "assets/videos/method_loop.mp4",
         "poster": "assets/videos/method_loop_poster.webp",

@@ -1143,3 +1143,4 @@ html { scrollbar-gutter: stable both-edges; }
 .story-copy { text-align: center; margin-inline: auto; }
 .story-copy > h3, .story-copy > p { margin-inline: auto; max-width: 46rem; text-wrap: balance; }
 .reading-notes { text-align: left; }
+.stat-label { white-space: pre-line; }

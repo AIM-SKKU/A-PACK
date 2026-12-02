@@ -859,25 +859,23 @@ defineSection({
             "caption": "Accuracy (%) with video-SALMONN 2+ 7B, 128 frames. Bold marks the highest compressor score per benchmark.",
             "columns": [
               "Benchmark",
-              "N",
               "Full",
               "DyCoke (TTM-only)",
               "OmniSelect",
               "OmniZip",
               "A-PACK",
-              "A-PACK FLOPs"
+              "FLOPs"
             ],
             "rows": [
               {
                 "cells": [
                   "AVUT",
-                  "1734",
                   "67.99",
                   "56.11",
                   "58.30",
                   "54.56",
                   "64.88",
-                  "24.9%"
+                  "25%"
                 ],
                 "best": [
                   "A-PACK"
@@ -886,13 +884,12 @@ defineSection({
               {
                 "cells": [
                   "WorldSense",
-                  "3172",
                   "49.18",
                   "42.06",
                   "41.96",
                   "41.24",
                   "46.97",
-                  "24.8%"
+                  "25%"
                 ],
                 "best": [
                   "A-PACK"
@@ -901,13 +898,12 @@ defineSection({
               {
                 "cells": [
                   "DailyOmni",
-                  "1196",
                   "65.13",
                   "53.93",
                   "59.45",
                   "50.33",
                   "60.37",
-                  "24.7%"
+                  "25%"
                 ],
                 "best": [
                   "A-PACK"
@@ -923,25 +919,23 @@ defineSection({
             "caption": "Accuracy (%) with VideoLLaMA2.1-7B-AV, 32 frames. Bold marks the highest compressor score per benchmark.",
             "columns": [
               "Benchmark",
-              "N",
               "Full",
               "DyCoke (TTM-only)",
               "OmniSelect",
               "OmniZip",
               "A-PACK",
-              "A-PACK FLOPs"
+              "FLOPs"
             ],
             "rows": [
               {
                 "cells": [
                   "AVUT",
-                  "1734",
                   "44.18",
                   "42.85",
                   "41.87",
                   "42.56",
                   "43.60",
-                  "27.0%"
+                  "27%"
                 ],
                 "best": [
                   "A-PACK"
@@ -950,13 +944,12 @@ defineSection({
               {
                 "cells": [
                   "WorldSense",
-                  "3171",
                   "30.72",
                   "28.89",
                   "29.99",
                   "29.49",
                   "29.74",
-                  "27.0%"
+                  "27%"
                 ],
                 "best": [
                   "OmniSelect"
@@ -974,19 +967,19 @@ defineSection({
       "stats": [
         {
           "value": "2.05×",
-          "label": "end-to-end speedup"
+          "label": "End-to-end speedup\nvs. Full Tokens"
         },
         {
           "value": "1.94×",
-          "label": "prefill speedup"
+          "label": "Prefill speedup\nvs. Full Tokens"
         },
         {
           "value": "2.3 GB",
-          "label": "less GPU memory than Full Tokens"
+          "label": "Less GPU memory\nvs. Full Tokens"
         },
         {
           "value": "62.2%",
-          "label": "accuracy, highest among compressors"
+          "label": "AVUT accuracy\nBest among compressors"
         }
       ],
       "chart": {
@@ -1155,11 +1148,11 @@ defineSection({
       "stats": [
         {
           "value": "1.97×",
-          "label": "faster first token than Full Tokens"
+          "label": "Faster time to first token\nvs. Full Tokens"
         },
         {
           "value": "2.12×",
-          "label": "faster decoding than Full Tokens"
+          "label": "Faster decoding\nvs. Full Tokens"
         }
       ],
       "viewLabel": "Figure 4 panel",

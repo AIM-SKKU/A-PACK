@@ -4,7 +4,7 @@ defineSection({
   "blocks": [
     {
       "heading": "Early audio pruning can drop the cue that matters.",
-      "text": "Pruning before the LLM reads the question can drop a brief cue like “Watch out!”.",
+      "text": "A short cue such as “Watch out!” can be pruned before the LLM sees the question.",
       "loopMedia": {
         "src": "assets/videos/motivation_loop.mp4",
         "poster": "assets/videos/motivation_poster.webp",
