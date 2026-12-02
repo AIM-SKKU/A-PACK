@@ -805,15 +805,15 @@ defineSection({
       "stats": [
         {
           "value": "+6.58",
-          "label": "AVUT points over the best other compressor"
+          "label": "AVUT points\nover the best other compressor"
         },
         {
           "value": "+4.91",
-          "label": "WorldSense points over the best other compressor"
+          "label": "WorldSense points\nover the best other compressor"
         },
         {
           "value": "95.4%",
-          "label": "of full-token AVUT accuracy kept"
+          "label": "AVUT accuracy kept\nvs. Full Tokens"
         }
       ],
       "benchmarks": [
@@ -1482,15 +1482,15 @@ defineSection({
       "stats": [
         {
           "value": "8 / 8",
-          "label": "WorldSense domains improve over static cosine"
+          "label": "WorldSense domains improved\nvs. static cosine"
         },
         {
           "value": "46.2%",
-          "label": "WorldSense accuracy (AV cosine: 44.7%)"
+          "label": "WorldSense accuracy\nAV cosine: 44.7%"
         },
         {
           "value": "77.0",
-          "label": "AVHBench recall (AV cosine: 74.5)"
+          "label": "AVHBench recall\nAV cosine: 74.5"
         }
       ],
       "viewLabel": "Figure 7 panel",
