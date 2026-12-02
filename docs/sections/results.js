@@ -802,7 +802,7 @@ defineSection({
     {
       "id": "backbones",
       "heading": "Transfers to other audio–visual LLMs.",
-      "text": "On video-SALMONN 2+, A-PACK scores higher than every other compressor on all three benchmarks. Additional results, not in the paper.",
+      "text": "On video-SALMONN 2+, A-PACK scores higher than every other compressor on all three benchmarks.",
       "stats": [
         {
           "value": "+6.58",

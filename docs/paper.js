@@ -1,6 +1,6 @@
 window.PAPER = {
   themeColor: "#072A60",
-  title: "Deferred Audio Pruning with Local Audio–Visual Dynamics for Omni-LLMs",
+  title: "Deferred Audio Pruning with Local Audio-Visual Dynamics for Omni-Modal Token Compression",
   tagline: "Keep audio before the LLM, prune audio and video inside it. A training-free compressor that keeps 97.0% of full-token accuracy with about 78% fewer prefill FLOPs on Qwen2.5-Omni-7B.",
   "og-image": "assets/og-image.png",
   // Pending blocks (Fig. 5, Table S2, quantization, serving engine, qualitative maps) stay hidden until their values exist.
