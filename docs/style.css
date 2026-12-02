@@ -1132,3 +1132,7 @@ video.video-wide, .loop-media.video-wide > :is(video, img:only-child) { height: 
 /* Fig. 2 (2026-12-02): both panels in one row under the text; caption matches the figure width */
 .story-block > .paper-figure:has(img[src*="fig2-token-importance-diversity"]) { max-width: 40rem; }
 @media (max-width: 38rem) { #abstract > p { text-align: left; -webkit-hyphens: manual; hyphens: manual; } }
+/* masthead centering (2026-12-02): symmetric scrollbar gutter so the title block centers on the viewport;
+   one affiliation per line, centered under the title (like ProLA / the paper) */
+html { scrollbar-gutter: stable both-edges; }
+.masthead .affiliations { flex-direction: column; align-items: center; gap: .1rem; text-align: center; }
