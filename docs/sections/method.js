@@ -8,7 +8,7 @@ defineSection({
       "loopMedia": {
         "src": "assets/videos/method_loop.mp4",
         "poster": "assets/videos/method_loop_poster.webp",
-        "alt": "Method clip: audio tokens are kept, video tokens are compressed with a three-frame local CKA window, and tokens are pruned layer by layer inside the LLM while the KV cache shrinks (schematic)."
+        "alt": "Method clip: audio tokens are kept, video tokens are compressed with a three-frame local CKA window, and tokens are pruned layer by layer inside the LLM while the KV cache shrinks."
       }
     },
     {
