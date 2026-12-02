@@ -32,7 +32,6 @@ window.PAPER = {
   ],
   sectionFiles: [
     "sections/motivation.js",
-    "sections/abstract.js",
     "sections/method.js",
     "sections/results.js",
     "sections/quantization.js",

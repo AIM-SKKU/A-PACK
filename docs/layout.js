@@ -711,7 +711,7 @@ function defineSection(content) {
 function loadSectionFile(path, retry = true) {
   return new Promise(resolve => {
     const script = document.createElement("script");
-    script.src = path;
+    script.src = window.PAPER_BUILD ? `${path}${path.includes("?") ? "&" : "?"}v=${window.PAPER_BUILD}` : path;  // cache-busting per publish
     script.onload = () => {
       if (!script.paperSection) console.error("Missing defineSection(...) in", path);
       resolve(script.paperSection);
