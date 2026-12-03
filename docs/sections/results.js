@@ -966,11 +966,11 @@ defineSection({
       "text": "Qwen2.5-Omni-7B on AVUT at 25% prefill FLOPs.",
       "stats": [
         {
-          "value": "2.05×",
+          "value": "2.10×",
           "label": "End-to-end speedup\nvs. Full Tokens"
         },
         {
-          "value": "1.94×",
+          "value": "1.99×",
           "label": "Prefill speedup\nvs. Full Tokens"
         },
         {
@@ -994,8 +994,8 @@ defineSection({
             {
               "cells": [
                 "A-PACK",
-                "2.05×",
-                "1.94×",
+                "2.10×",
+                "1.99×",
                 "2.3 GB"
               ],
               "highlight": true
@@ -1128,8 +1128,8 @@ defineSection({
               "A-PACK",
               "21.7",
               "62.2",
-              "1.94×",
-              "2.05×"
+              "1.99×",
+              "2.10×"
             ],
             "highlight": true,
             "best": [
@@ -1147,11 +1147,11 @@ defineSection({
       "heading": "Shorter time to first token and faster decoding.",
       "stats": [
         {
-          "value": "1.97×",
+          "value": "2.01×",
           "label": "Faster time to first token\nvs. Full Tokens"
         },
         {
-          "value": "2.12×",
+          "value": "2.10×",
           "label": "Faster decoding\nvs. Full Tokens"
         }
       ],

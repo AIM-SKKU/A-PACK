@@ -31,18 +31,18 @@
  },
  "assets/figures/fig4a-ttft.webp": {
   "source": "assets_build/fig4a-ttft.webp",
-  "sha256": "70bfd88443f4a78fd49ac3b6f02bb8e06058f0d9f7e2d439d5fa87143acec370",
-  "bytes": 45590
+  "sha256": "51703fb650d77b3bd490b4865996b243e80b5e7c559e478ffb1af0448d534e2a",
+  "bytes": 45234
  },
  "assets/figures/fig4b-decoding.webp": {
   "source": "assets_build/fig4b-decoding.webp",
-  "sha256": "101befc8c6f15513d28b0732aec0d6b69055060fbd95c1b6f37f3118b936c02c",
-  "bytes": 25328
+  "sha256": "f604e6129473ca649556128304b5ad67ec63a258a7104fc49e6cdbfb91b8f5bc",
+  "bytes": 25296
  },
  "assets/figures/fig5-prefill.webp": {
   "source": "assets_build/fig5-prefill.webp",
-  "sha256": "ad455c3681a80c8acaad0f3a50f13679a4de6a710ce15adec363dbf78fdb7ea9",
-  "bytes": 42540
+  "sha256": "b48a26908d5c0beeb9bfa04150fa07bf777dac4b7fdac80c8fd2484ded91b24c",
+  "bytes": 42386
  },
  "assets/figures/fig6a-audio-kept-ratio.webp": {
   "source": "assets_build/fig6a-audio-kept-ratio.webp",
@@ -119,18 +119,18 @@
  },
  "assets/videos/motivation_loop.mp4": {
   "source": "videos/out/motivation_loop.mp4",
-  "sha256": "2c808a6939b63059f89de2e8c6d116ed8e03d55cfe65e1cc9985e79cbda11b72",
-  "bytes": 2057597
+  "sha256": "ba0e024cbdeaca6804ed9a58b703e889306463baf4345421487ded53438d9e62",
+  "bytes": 2037198
  },
  "assets/videos/motivation_poster.webp": {
   "source": "videos/out/motivation_poster.webp",
-  "sha256": "4d826759d9d3b945929e53d0a52cddae049f9ed282e899b6ccfc118d39ca37b4",
-  "bytes": 47834
+  "sha256": "d5bc2c4bab06bed4ee9fe78fc533c6e4b1b8fe14f8e5d38ea04b19082a147d5e",
+  "bytes": 46312
  },
  "assets/videos/motivation_narrated.mp4": {
   "source": "videos/out/motivation_narrated.mp4",
-  "sha256": "8d5251c0e79ed3e994aeff8c6f5b46fbfba1dbd7c9386fb8904c1772936d289f",
-  "bytes": 4107917
+  "sha256": "453246a7379fcf697123d215e578d24d58bbb42d1a3683576980c26e13c0c1cf",
+  "bytes": 4085823
  },
  "assets/videos/motivation_narrated.vtt": {
   "source": "videos/out/motivation_narrated.vtt",
@@ -139,18 +139,18 @@
  },
  "assets/videos/method_loop.mp4": {
   "source": "videos/out/method_loop.mp4",
-  "sha256": "f75e8574f78fbb6aef3898fa9dfbd7ab9014dabd69ad0d1fcba3d9a59d1ffed0",
-  "bytes": 547147
+  "sha256": "8a9a89f2990e27dff090cb9246a94e3ede741b0708f3e71915c451053d74e4ef",
+  "bytes": 533961
  },
  "assets/videos/method_loop_poster.webp": {
   "source": "videos/out/method_loop_poster.webp",
-  "sha256": "c94690caecf4de0ef2952a7a7c153522c8e7b1e8c393777d57040d32a483366f",
-  "bytes": 22796
+  "sha256": "8461b9dde4c82c513c564081131c66cd63b7afbcaf4c7f6936b5f585f0e19bd1",
+  "bytes": 22724
  },
  "assets/videos/method_narrated.mp4": {
   "source": "videos/out/method_narrated.mp4",
-  "sha256": "886498a31a958f79f6dbada4ff07d8a2f2c2143652972a4f40bbd3ab53681c88",
-  "bytes": 4408507
+  "sha256": "cb6a665525900691ac393a54122b0d16d0f4b74517d17c8afc983b7d4eabd624",
+  "bytes": 4312757
  },
  "assets/videos/method_narrated.vtt": {
   "source": "videos/out/method_narrated.vtt",
@@ -159,8 +159,8 @@
  },
  "assets/videos/method_poster.webp": {
   "source": "videos/out/method_poster_shot6.webp",
-  "sha256": "fbd8d637a632bb5cd41d9a82604730f6262aabaf8a10d076864969f8b83c2058",
-  "bytes": 75062
+  "sha256": "c239a595b72d680f5a811d8690d072544abc48eb87f4a8cfa189f1660f96075f",
+  "bytes": 70974
  },
  "assets/videos/apack_talk_1080p.mp4": {
   "source": "videos/V1_talk/apack_talk_1080p.mp4",
@@ -204,8 +204,8 @@
  },
  "assets/og-image.png": {
   "source": "videos/out/motivation_poster.webp",
-  "sha256": "95b5b13167ab6ed772844ba73ab7c55666e594ead087a6dd6b8ba511bff7de41",
-  "bytes": 215522,
+  "sha256": "b317715d27f6fe4c62da08e16331da1409da491dddf7c81e6503053c94231a32",
+  "bytes": 211193,
   "note": "1200x630 crop of the motivation-clip poster"
  },
  "assets/icons/apack-icons.js": {
