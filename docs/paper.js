@@ -18,7 +18,7 @@ window.PAPER = {
     { name: "Youngeun Kim", affiliations: [3], url: "https://lotusroot-kim.github.io/research_homepage" },
     { name: "Sungeun Hong", affiliations: [2], note: "*", url: "https://www.csehong.com/" }
   ],
-  affiliations: ["Department of Immersive Media Engineering, Sungkyunkwan University", "Department of Artificial Intelligence Convergence, Sungkyunkwan University", "School of Electrical Engineering, Korea University"],
+  affiliations: ["Department of Immersive Media Engineering, Sungkyunkwan University", "Department of Applied Artificial Intelligence, Sungkyunkwan University", "School of Electrical Engineering, Korea University"],
   authorNote: "* Corresponding author",
   venue: { name: "AAAI", year: "2027" },
   // Buttons without a URL are not rendered. Fill in the arXiv link, the public code repository and the poster when they exist.
