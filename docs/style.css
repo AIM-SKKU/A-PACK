@@ -1151,4 +1151,4 @@ html { scrollbar-gutter: stable both-edges; }
 }
 .masthead h1.title-lines .title-line { display: block; text-wrap: balance; }
 /* Fig. 3 architecture a bit larger (2026-12-03) */
-.story-block > .paper-figure:has(img[src*="fig3-overview"]) { max-width: 52rem; }
+.story-block > .paper-figure:has(img[src*="fig3-overview"]) { max-width: none; width: 100%; }  /* same width as the method notes below */
