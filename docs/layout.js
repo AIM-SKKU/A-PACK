@@ -131,7 +131,9 @@ function renderPaper(paper) {
     const cover = paper.titleBackdrop ?? {};
     const research = cover.style === "research";
     const artwork = url(cover.image) ? image(cover.image, "", `class="${research ? "research-art" : "cover-art"}" aria-hidden="true"`, cover.imageDark) : "";
-    const heading = `<h1>${escape(title)}</h1>`;
+    const heading = Array.isArray(paper.titleLines) && paper.titleLines.length
+      ? `<h1 class="title-lines">${paper.titleLines.map(l => `<span class="title-line">${escape(l)}</span>`).join(" ")}</h1>`
+      : `<h1>${escape(title)}</h1>`;
     const info = `${research && artwork ? `<div class="paper-heading">${artwork}${heading}</div>` : heading}
       ${paper.tagline ? `<p class="subtitle">${escape(paper.tagline)}</p>` : ""}
       ${authors ? `<p class="authors">${authors}</p>` : ""}

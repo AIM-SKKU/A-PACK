@@ -1,6 +1,7 @@
 window.PAPER = {
   themeColor: "#072A60",
   title: "Deferred Audio Pruning with Local Audio-Visual Dynamics for Omni-Modal Token Compression",
+  titleLines: ["Deferred Audio Pruning with Local Audio‑Visual Dynamics", "for Omni‑Modal Token Compression"],  // U+2011 keeps hyphenated words on one line
   "og-image": "assets/og-image.png",
   // Pending blocks (Fig. 5, Table S2, quantization, serving engine, qualitative maps) stay hidden until their values exist.
   hidePending: true,

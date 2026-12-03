@@ -1144,3 +1144,9 @@ html { scrollbar-gutter: stable both-edges; }
 .story-copy > h3, .story-copy > p { margin-inline: auto; max-width: 46rem; text-wrap: balance; }
 .reading-notes { text-align: left; }
 .stat-label { white-space: pre-line; }
+/* Title on two fixed lines on wide screens (2026-12-03): "...Audio-Visual Dynamics" / "for Omni-Modal Token Compression" */
+@media (min-width: 48rem) {
+  .masthead h1.title-lines { max-width: none; font-size: min(2.6rem, 3.5cqi); }
+  .masthead h1.title-lines .title-line { display: block; white-space: nowrap; }
+}
+.masthead h1.title-lines .title-line { display: block; text-wrap: balance; }
