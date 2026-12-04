@@ -3,6 +3,68 @@ defineSection({
   "title": "Does it help a serving engine?",
   "navLabel": "Serving",
   "id": "serving",
-  "pending": true,
-  "pendingText": "A-PACK in a vLLM serving engine with batched requests. Results will be added."
+  "text": "Additional experiment beyond the paper.",
+  "blocks": [
+    {
+      "heading": "vLLM serving throughput and latency",
+      "text": "In vLLM, A-PACK lowers single-request TTFT by 37% on long videos and serves 1.75× more requests per second at 16 concurrent requests, because its shorter KV cache lets more requests run without preemption.",
+      "table": {
+        "caption": "vLLM 0.15.1 V1 eager, prefix cache/chunked prefill off, Qwen2.5-Omni-7B, 128 frames, single A6000, GPU memory utilization 0.70.",
+        "columns": [
+          "Metric",
+          "Full",
+          "Pre-LLM only",
+          "A-PACK"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "TTFT, single request, long videos (ms, p50)",
+              "4991",
+              "3439",
+              "3142"
+            ],
+            "best": [
+              "A-PACK"
+            ]
+          },
+          {
+            "cells": [
+              "Throughput at 16 concurrent requests (req/s)",
+              "0.169",
+              "0.263",
+              "0.295"
+            ],
+            "best": [
+              "A-PACK"
+            ]
+          },
+          {
+            "cells": [
+              "TTFT p50 at 16 concurrent requests (ms)",
+              "22985",
+              "3522",
+              "3161"
+            ],
+            "best": [
+              "A-PACK"
+            ]
+          },
+          {
+            "cells": [
+              "Max concurrent requests without preemption (capacity test)",
+              "13",
+              "30",
+              "30"
+            ],
+            "best": [
+              "Pre-LLM only",
+              "A-PACK"
+            ]
+          }
+        ],
+        "caveat": "vLLM answers match the Hugging Face reference on 94% of 50 multiple-choice items for A-PACK (100% for Full tokens). Decoding uses greedy search; mix = long-video and caption requests."
+      }
+    }
+  ]
 });
