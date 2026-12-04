@@ -594,7 +594,7 @@ function renderPaper(paper) {
       const videoBlock = block.type === "video" ? overviewVideo(block) : overviewVideo(block.video);
       const media = frameStrip + figure + comparisonFigure(block.comparison) + loopMedia(block.loopMedia) + pairedScoring(block.pairedScoring) + scrubber + videoBlock;
       const tableRaw = resultTable(block.table, block.caveat) + benchmarkTables(block.benchmarks) + benchmarkGroups(block.groups, block);
-      const chartTop = radarChart(block.radar) + (block.chart && block.table ? benchmarkChart(block.chart, block.table, block.caveat) : "");
+      const chartTop = radarChart(block.radar) + (block.chart ? benchmarkChart(block.chart, block.table, block.caveat) : "");
       const table = chartTop + (block.collapseTable ? tableDetails(tableRaw, block.collapseTable) : tableRaw);
       const notes = readingNotes(block.notes);
       if (!(copy || media || table || reference || notes)) return "";

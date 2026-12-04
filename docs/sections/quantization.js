@@ -3,6 +3,122 @@ defineSection({
   "title": "Does it combine with 4-bit weights?",
   "navLabel": "Quantization",
   "id": "quantization",
-  "pending": true,
-  "pendingText": "Training-free 4-bit weight quantization combined with A-PACK. Results will be added."
+  "text": "Additional experiment beyond the paper.",
+  "blocks": [
+    {
+      "heading": "4-bit weight quantization + A-PACK",
+      "text": "A-PACK cuts time-to-first-token and 4-bit weights cut memory; together (AWQ + A-PACK) TTFT drops by 41% and peak memory by 52% relative to bf16 Full tokens.",
+      "table": {
+        "caption": "DailyOmni (all 1,196 questions), Qwen2.5-Omni-7B, 25% prefill-FLOPs tier for A-PACK, single A6000.",
+        "columns": [
+          "Weights",
+          "Method",
+          "Accuracy (%)",
+          "TTFT (ms)",
+          "Peak GPU memory (GiB)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "bf16",
+              "Full",
+              "63.29",
+              "1906",
+              "24.98"
+            ]
+          },
+          {
+            "cells": [
+              "bf16",
+              "A-PACK",
+              "59.70",
+              "1040",
+              "21.92"
+            ]
+          },
+          {
+            "cells": [
+              "NF4 (bitsandbytes)",
+              "Full",
+              "62.96",
+              "1966",
+              "15.41"
+            ]
+          },
+          {
+            "cells": [
+              "NF4 (bitsandbytes)",
+              "A-PACK",
+              "57.69",
+              "1094",
+              "12.35"
+            ]
+          },
+          {
+            "cells": [
+              "AWQ 4-bit",
+              "Full",
+              "61.62",
+              "1981",
+              "15.15"
+            ]
+          },
+          {
+            "cells": [
+              "AWQ 4-bit",
+              "A-PACK",
+              "58.95",
+              "1119",
+              "12.08"
+            ],
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "heading": "KV-cache size on long videos",
+      "text": "A-PACK alone shrinks the KV cache by 94%, more than 4-bit KV quantization (72%), and the two combine (98%).",
+      "chart": {
+        "caption": "long10 (10 long WorldSense videos, 64 generated tokens, Qwen2.5-Omni-7B): KV-cache size after generation (GiB).",
+        "unit": " GiB",
+        "max": 1.0,
+        "table": {
+          "columns": [
+            "Configuration",
+            "KV-cache size (GiB)"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Full, 16-bit KV",
+                "0.905"
+              ]
+            },
+            {
+              "cells": [
+                "Full, 4-bit KV (HQQ)",
+                "0.257"
+              ]
+            },
+            {
+              "cells": [
+                "A-PACK, 16-bit KV",
+                "0.055"
+              ],
+              "highlight": true
+            },
+            {
+              "cells": [
+                "A-PACK, 4-bit KV (HQQ)",
+                "0.018"
+              ],
+              "highlight": true
+            }
+          ]
+        },
+        "caveat": "KV quantization lowered decoding speed in this implementation; peak memory is dominated by weights and prefill."
+      }
+    }
+  ]
 });

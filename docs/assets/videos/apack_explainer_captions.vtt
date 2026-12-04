@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.900 --> 00:00:04.988
+A-PACK: deferred audio pruning for omni-modal token compression.
+
+2
+00:00:11.400 --> 00:00:13.950
+What sound is heard when the gas is ignited?
+
+3
+00:00:14.250 --> 00:00:18.013
+To answer, an omni-modal LLM has to watch and listen.
+
+4
+00:00:18.933 --> 00:00:25.263
+Audio and video become one long token sequence, so prefill and the KV cache get expensive.
+
+5
+00:00:25.563 --> 00:00:30.749
+But if audio is pruned before the LLM reads the question, the sound can be lost.
+
+6
+00:00:31.667 --> 00:00:36.027
+Each frame is cut into patches, and each patch becomes a visual token.
+
+7
+00:00:36.327 --> 00:00:38.530
+The waveform becomes audio tokens.
+
+8
+00:00:41.667 --> 00:00:45.515
+Stage one runs before the LLM. All audio is kept.
+
+9
+00:00:45.815 --> 00:00:50.722
+A local window measures, with CKA, how audio and video change together.
+
+10
+00:00:51.022 --> 00:00:56.618
+Those frames get a larger token budget, and DA-FPS removes redundant patches.
+
+11
+00:00:57.667 --> 00:01:00.191
+Stage two runs inside the LLM.
+
+12
+00:01:00.491 --> 00:01:10.346
+From layer 14 on the 7B model, tokens that get little attention from the question are pruned layer by layer, together with their KV-cache entries.
+
+13
+00:01:11.667 --> 00:01:16.629
+A-PACK achieves the strongest average performance among the evaluated prior methods,
+
+14
+00:01:16.929 --> 00:01:27.107
+with up to 78% lower prefill FLOPs, up to 2.10× decoding throughput, and 2.3 GB less GPU memory.

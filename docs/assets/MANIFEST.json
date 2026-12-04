@@ -117,96 +117,31 @@
   "bytes": 60632,
   "note": "panels placed side by side for the page"
  },
- "assets/videos/motivation_loop.mp4": {
-  "source": "videos/out/motivation_loop.mp4",
-  "sha256": "ba0e024cbdeaca6804ed9a58b703e889306463baf4345421487ded53438d9e62",
-  "bytes": 2037198
+ "assets/videos/apack_explainer_1080p.mp4": {
+  "source": "videos/v5_explainer/out/apack_explainer_1080p.mp4",
+  "sha256": "2d7c9a8810cd829f99fe33f7f55ef3b4276c2b1b77d33266c4b89ca0a2cef9aa",
+  "bytes": 13054959
  },
- "assets/videos/motivation_poster.webp": {
-  "source": "videos/out/motivation_poster.webp",
-  "sha256": "d5bc2c4bab06bed4ee9fe78fc533c6e4b1b8fe14f8e5d38ea04b19082a147d5e",
-  "bytes": 46312
+ "assets/videos/apack_explainer_poster.webp": {
+  "source": "videos/v5_explainer/out/apack_explainer_poster.webp",
+  "sha256": "7672f0e56ada9e449a08b14b165a24ec4071526a9dc220f9a5b609fcd38f68a5",
+  "bytes": 120296
  },
- "assets/videos/motivation_narrated.mp4": {
-  "source": "videos/out/motivation_narrated.mp4",
-  "sha256": "453246a7379fcf697123d215e578d24d58bbb42d1a3683576980c26e13c0c1cf",
-  "bytes": 4085823
+ "assets/videos/apack_explainer_captions.vtt": {
+  "source": "videos/v5_explainer/out/apack_explainer_captions.vtt",
+  "sha256": "04cdda1a3777047d5a5e225ff0a60523cfc9e4a25a573178cfc5f2c7eb800578",
+  "bytes": 1477
  },
- "assets/videos/motivation_narrated.vtt": {
-  "source": "videos/out/motivation_narrated.vtt",
-  "sha256": "12369f6892cb7afc73bad5d55880f090b0c1634c59ce4aff1bdb2aae94e49788",
-  "bytes": 1009
- },
- "assets/videos/method_loop.mp4": {
-  "source": "videos/out/method_loop.mp4",
-  "sha256": "8a9a89f2990e27dff090cb9246a94e3ede741b0708f3e71915c451053d74e4ef",
-  "bytes": 533961
- },
- "assets/videos/method_loop_poster.webp": {
-  "source": "videos/out/method_loop_poster.webp",
-  "sha256": "8461b9dde4c82c513c564081131c66cd63b7afbcaf4c7f6936b5f585f0e19bd1",
-  "bytes": 22724
- },
- "assets/videos/method_narrated.mp4": {
-  "source": "videos/out/method_narrated.mp4",
-  "sha256": "cb6a665525900691ac393a54122b0d16d0f4b74517d17c8afc983b7d4eabd624",
-  "bytes": 4312757
- },
- "assets/videos/method_narrated.vtt": {
-  "source": "videos/out/method_narrated.vtt",
-  "sha256": "c8b010b2d4277b025eaa86f1e9cab4db9bf0aa11f1f730b9f3b944117c604a25",
-  "bytes": 1474
- },
- "assets/videos/method_poster.webp": {
-  "source": "videos/out/method_poster_shot6.webp",
-  "sha256": "c239a595b72d680f5a811d8690d072544abc48eb87f4a8cfa189f1660f96075f",
-  "bytes": 70974
- },
- "assets/videos/apack_talk_1080p.mp4": {
-  "source": "videos/V1_talk/apack_talk_1080p.mp4",
-  "sha256": "630440b9af172c5f1e090623649541fcf361d1b88342235daf9a1eea27c3fd9a",
-  "bytes": 22757805
- },
- "assets/videos/apack_talk_captions.vtt": {
-  "source": "videos/V1_talk/apack_talk_captions.vtt",
-  "sha256": "2818c3bf650233a11fd2bccf349ec2bd579beb605e7550358e1e53dbf6f8b7ab",
-  "bytes": 15774
- },
- "assets/videos/apack_talk_chapters.vtt": {
-  "source": "videos/V1_talk/apack_talk_chapters.vtt",
-  "sha256": "1aa5d7b3e9438b6ab41876f27f1c3eb93ec9af3a8c9da6db06b66e46e758bd5f",
-  "bytes": 964
- },
- "assets/videos/apack_talk_poster.webp": {
-  "source": "videos/V1_talk/apack_talk_poster.webp",
-  "sha256": "1834681eba9f9f664f8f4b6644b170c074d637d0184b7ebb7d869e318a1bfe07",
-  "bytes": 43644
- },
- "assets/videos/apack_talk_short_1080p.mp4": {
-  "source": "videos/V1_short/apack_talk_short_1080p.mp4",
-  "sha256": "1f37398e06133a3723484fb7d939a602621f80b6439e1a4570f99779b00f7a8c",
-  "bytes": 6641708
- },
- "assets/videos/apack_talk_short_captions.vtt": {
-  "source": "videos/V1_short/apack_talk_short_captions.vtt",
-  "sha256": "887715b316afae5542a78ca039f40c83bb46331c967f943a3bc5455e00f62549",
-  "bytes": 3856
- },
- "assets/videos/apack_talk_short_chapters.vtt": {
-  "source": "videos/V1_short/apack_talk_short_chapters.vtt",
-  "sha256": "e502095939a41393f6cc715931cb7e46518055f74d5b1c67bd87c0e57de74642",
-  "bytes": 569
- },
- "assets/videos/apack_talk_short_poster.webp": {
-  "source": "videos/V1_short/apack_talk_short_poster.webp",
-  "sha256": "1834681eba9f9f664f8f4b6644b170c074d637d0184b7ebb7d869e318a1bfe07",
-  "bytes": 43644
+ "assets/videos/apack_explainer_chapters.vtt": {
+  "source": "videos/v5_explainer/out/apack_explainer_chapters.vtt",
+  "sha256": "52d38909a809108340aa28f56700ffc9482c199738ee697deebae306fa4513f8",
+  "bytes": 440
  },
  "assets/og-image.png": {
-  "source": "videos/out/motivation_poster.webp",
-  "sha256": "b317715d27f6fe4c62da08e16331da1409da491dddf7c81e6503053c94231a32",
-  "bytes": 211193,
-  "note": "1200x630 crop of the motivation-clip poster"
+  "source": "videos/v5_explainer/out/apack_explainer_poster.webp",
+  "sha256": "1741c739a42a6a549fdd5ae531038deeaea6b3ff280c9095a032db2ef2f2fd7c",
+  "bytes": 516243,
+  "note": "1200x630 crop of the overview-video poster"
  },
  "assets/icons/apack-icons.js": {
   "source": "icons/sprite.svg",

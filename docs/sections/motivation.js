@@ -4,12 +4,7 @@ defineSection({
   "blocks": [
     {
       "heading": "Early audio pruning can drop the cue that matters.",
-      "text": "A short cue such as “Watch out!” can be pruned before the LLM sees the question.",
-      "loopMedia": {
-        "src": "assets/videos/motivation_loop.mp4",
-        "poster": "assets/videos/motivation_poster.webp",
-        "alt": "Motivation clip: audio and video become one token sequence; pruning audio early cuts the “Watch out!” cue, token-wise matching links distant frames, and A-PACK keeps audio, compresses video locally and prunes later."
-      }
+      "text": "A short cue such as “Watch out!” can be pruned before the LLM sees the question."
     },
     {
       "heading": "Audio carries more per token.",

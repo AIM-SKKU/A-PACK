@@ -1,0 +1,33 @@
+WEBVTT
+
+ch01
+00:00:00.000 --> 00:00:05.500
+A-PACK
+
+ch02
+00:00:05.500 --> 00:00:18.533
+A question that needs sound
+
+ch03
+00:00:18.533 --> 00:00:31.267
+Pruning audio too early
+
+ch04
+00:00:31.267 --> 00:00:41.267
+From frames to tokens
+
+ch05
+00:00:41.267 --> 00:00:57.267
+Stage 1: before the LLM
+
+ch06
+00:00:57.267 --> 00:01:11.267
+Stage 2: inside the LLM
+
+ch07
+00:01:11.267 --> 00:01:27.633
+Results
+
+ch08
+00:01:27.633 --> 00:01:31.633
+Credits

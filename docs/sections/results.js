@@ -1358,9 +1358,9 @@ defineSection({
                 },
                 {
                   "cells": [
-                    "A-PACK + DyCoke (37.3%)",
-                    "+2.3",
-                    "+1.1"
+                    "A-PACK + DyCoke (29.0%)",
+                    "+0.7",
+                    "-0.6"
                   ],
                   "highlight": false
                 },
@@ -1427,6 +1427,9 @@ defineSection({
                 ],
                 "best": [
                   "Prefill FLOPs ↓"
+                ],
+                "second": [
+                  "AVUT (%)"
                 ]
               },
               {
@@ -1437,24 +1440,20 @@ defineSection({
                   "55.7",
                   "30.0%"
                 ],
-                "second": [
-                  "DailyOmni (%)",
-                  "Prefill FLOPs ↓"
+                "best": [
+                  "DailyOmni (%)"
                 ]
               },
               {
                 "cells": [
                   "A-PACK",
                   "DyCoke",
-                  "59.6",
-                  "56.1",
-                  "37.3%"
-                ],
-                "best": [
-                  "DailyOmni (%)"
+                  "58.0",
+                  "54.4",
+                  "29.0%"
                 ],
                 "second": [
-                  "AVUT (%)"
+                  "Prefill FLOPs ↓"
                 ]
               },
               {
@@ -1469,6 +1468,9 @@ defineSection({
                 "best": [
                   "AVUT (%)",
                   "Prefill FLOPs ↓"
+                ],
+                "second": [
+                  "DailyOmni (%)"
                 ]
               }
             ]

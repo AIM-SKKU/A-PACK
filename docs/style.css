@@ -1152,3 +1152,38 @@ html { scrollbar-gutter: stable both-edges; }
 .masthead h1.title-lines .title-line { display: block; text-wrap: balance; }
 /* Fig. 3 architecture a bit larger (2026-12-03) */
 .story-block > .paper-figure:has(img[src*="fig3-overview"]) { max-width: none; width: 100%; }  /* same width as the method notes below */
+
+/* Subtle highlight for standalone result tables */
+.result-table tr.ours { background: var(--tint); }
+.result-table tr.ours td { color: var(--heading-ink); font-weight: 620; }
+
+/* Quantization section: subtle beyond-paper tag + two cards */
+#section-quantization > #quantization { margin-top: -.85rem; margin-bottom: 1.5rem; }
+#section-quantization > #quantization .story-copy p {
+  display: inline-block;
+  padding: .22rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--mist);
+  color: var(--muted);
+  font-size: .84rem;
+  font-weight: 580;
+}
+#section-quantization > .story-block:not(#quantization) {
+  padding: clamp(1.1rem, 2.5vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+}
+#section-quantization > .story-block:not(#quantization) + .story-block { margin-top: 1.25rem; }
+#section-quantization .benchmark-chart-box { border: 0; padding: .35rem 0 0; background: transparent; }
+#section-quantization .bar-row { grid-template-columns: minmax(7rem, 13.5rem) minmax(0, 1fr) auto; }
+@media (max-width: 34rem) {
+  #section-quantization > .story-block:not(#quantization) { padding: .85rem .55rem; }
+  #section-quantization .result-table table { font-size: .7rem; }
+  #section-quantization .result-table :is(th, td) { padding: .48rem .18rem; }
+  #section-quantization .result-table tbody th { overflow-wrap: anywhere; }
+}
+@media (max-width: 30rem) {
+  #section-quantization .bar-row { grid-template-columns: minmax(5.2rem, 7.2rem) minmax(0, 1fr) auto; }
+}

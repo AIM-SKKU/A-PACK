@@ -3,7 +3,7 @@ window.PAPER = {
   title: "Deferred Audio Pruning with Local Audio-Visual Dynamics for Omni-Modal Token Compression",
   titleLines: ["Deferred Audio Pruning with Local Audio‑Visual Dynamics", "for Omni‑Modal Token Compression"],  // U+2011 keeps hyphenated words on one line
   "og-image": "assets/og-image.png",
-  // Pending blocks (Fig. 5, Table S2, quantization, serving engine, qualitative maps) stay hidden until their values exist.
+  // Pending blocks (Fig. 5, Table S2, serving engine, qualitative maps) stay hidden until their values exist.
   hidePending: true,
   lab: {
     name: "AIM Lab", url: "https://aim.skku.edu/",
@@ -25,14 +25,15 @@ window.PAPER = {
   // Buttons without a URL are not rendered. Fill in the arXiv link, the public code repository and the poster when they exist.
   resources: [
     { label: "Paper", icon: "paper", url: "", pendingLabel: "Soon", primary: true },
-    { label: "Code", icon: "code", url: "", pendingLabel: "Soon" }
+    { label: "Code", icon: "code", url: "", pendingLabel: "Soon" },
+    { label: "Video", icon: "video", url: "#video" }
   ],
   heroFigures: [],
-  credits: [
-    { label: "Frames in the motivation clip are illustrative." },
-  ],
+  credits: [],
   sectionFiles: [
     "sections/motivation.js",
+    // "sections/abstract.js",
+    "sections/video.js",
     "sections/method.js",
     "sections/results.js",
     "sections/quantization.js",
