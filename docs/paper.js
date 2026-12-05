@@ -31,9 +31,9 @@ window.PAPER = {
   heroFigures: [],
   credits: [],
   sectionFiles: [
+    "sections/video.js",
     "sections/motivation.js",
     // "sections/abstract.js",
-    "sections/video.js",
     "sections/method.js",
     "sections/results.js",
     "sections/quantization.js",
