@@ -6,10 +6,9 @@ defineSection({
   "text": "Additional experiment beyond the paper.",
   "blocks": [
     {
-      "heading": "4-bit weight quantization + A-PACK",
-      "text": "A-PACK cuts time-to-first-token and 4-bit weights cut memory; together (AWQ + A-PACK) TTFT drops by 41% and peak memory by 52% relative to bf16 Full tokens.",
+      "heading": "4-bit weights + A-PACK (DailyOmni, 7B)",
+      "text": "A-PACK shortens time-to-first-token, and 4-bit weights cut memory.\n\nAWQ + A-PACK cuts TTFT by 41% and peak memory by 52% vs. bf16 Full.",
       "table": {
-        "caption": "DailyOmni (all 1,196 questions), Qwen2.5-Omni-7B, 25% prefill-FLOPs tier for A-PACK, single A6000.",
         "columns": [
           "Weights",
           "Method",
@@ -77,10 +76,9 @@ defineSection({
       }
     },
     {
-      "heading": "KV-cache size on long videos",
-      "text": "A-PACK alone shrinks the KV cache by 94%, more than 4-bit KV quantization (72%), and the two combine (98%).",
+      "heading": "KV-cache size on long videos (7B)",
+      "text": "A-PACK alone cuts the KV cache by 94%, more than 4-bit KV (72%).\n\nUsing both cuts it by 98%.",
       "chart": {
-        "caption": "long10 (10 long WorldSense videos, 64 generated tokens, Qwen2.5-Omni-7B): KV-cache size after generation (GiB).",
         "unit": " GiB",
         "max": 1.0,
         "table": {
@@ -116,8 +114,7 @@ defineSection({
               "highlight": true
             }
           ]
-        },
-        "caveat": "KV quantization lowered decoding speed in this implementation; peak memory is dominated by weights and prefill."
+        }
       }
     }
   ]

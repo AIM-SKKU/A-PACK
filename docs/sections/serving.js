@@ -6,10 +6,9 @@ defineSection({
   "text": "Additional experiment beyond the paper.",
   "blocks": [
     {
-      "heading": "vLLM serving throughput and latency",
-      "text": "In vLLM, A-PACK lowers single-request TTFT by 37% on long videos and serves 1.75× more requests per second at 16 concurrent requests, because its shorter KV cache lets more requests run without preemption.",
+      "heading": "vLLM serving (Qwen2.5-Omni-7B)",
+      "text": "In vLLM, A-PACK cuts single-request TTFT on long videos by 37%.\n\nWith 16 concurrent requests, it serves 1.75× more requests per second.",
       "table": {
-        "caption": "vLLM 0.15.1 V1 eager, prefix cache/chunked prefill off, Qwen2.5-Omni-7B, 128 frames, single A6000, GPU memory utilization 0.70.",
         "columns": [
           "Metric",
           "Full",
@@ -62,8 +61,7 @@ defineSection({
               "A-PACK"
             ]
           }
-        ],
-        "caveat": "vLLM answers match the Hugging Face reference on 94% of 50 multiple-choice items for A-PACK (100% for Full tokens). Decoding uses greedy search; mix = long-video and caption requests."
+        ]
       }
     }
   ]
