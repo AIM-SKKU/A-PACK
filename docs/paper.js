@@ -2,6 +2,13 @@ window.PAPER = {
   themeColor: "#072A60",
   title: "Deferred Audio Pruning with Local Audio-Visual Dynamics for Omni-Modal Token Compression",
   titleLines: ["Deferred Audio Pruning with Local Audio‑Visual Dynamics", "for Omni‑Modal Token Compression"],  // U+2011 keeps hyphenated words on one line
+  mascot: {
+    image: "assets/apack-mascot.webp",
+    fallback: "assets/apack-mascot.png",
+    width: 640,
+    height: 528,
+    alt: "A-PACK mascot: a backpack that keeps audio and packs only the needed video frames"
+  },
   "og-image": "assets/og-image.png",
   // Pending blocks (Fig. 5, Table S2, serving engine, qualitative maps) stay hidden until their values exist.
   hidePending: true,

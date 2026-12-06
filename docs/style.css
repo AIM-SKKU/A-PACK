@@ -1195,3 +1195,17 @@ html { scrollbar-gutter: stable both-edges; }
 @media (max-width: 30rem) {
   #section-quantization .bar-row { grid-template-columns: minmax(5.2rem, 7.2rem) minmax(0, 1fr) auto; }
 }
+
+/* ---- masthead mascot lockup (2026-12-06) ----
+   The title stays centred on the page (aligned with authors/affiliations); on wide screens the mascot hangs
+   in the left margin of the title, on narrower screens it sits centred above the title. */
+.masthead .title-lockup { position: relative; display: flex; flex-direction: column; align-items: center; gap: .75rem; max-width: 100%; margin-inline: auto; }
+.masthead .title-lockup h1 { margin: 0; min-width: 0; }
+.masthead .title-mascot { flex: none; display: block; background: none; border: 0; }
+.masthead .title-mascot img { display: block; width: auto; height: auto; max-height: 120px; max-width: 100%; background: none; border: 0; border-radius: 0; box-shadow: none; }
+@media (max-width: 759.98px) { .masthead .title-mascot img { max-height: 110px; } }
+@media (min-width: 1440px) {
+  .masthead .title-lockup { display: block; width: max-content; max-width: 100%; }
+  .masthead .title-mascot { position: absolute; right: calc(100% + clamp(1rem, 2cqi, 1.75rem)); top: 50%; transform: translateY(-50%); }
+  .masthead .title-mascot img { height: 128px; max-height: none; max-width: none; width: auto; }
+}

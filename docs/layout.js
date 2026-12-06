@@ -134,7 +134,17 @@ function renderPaper(paper) {
     const heading = Array.isArray(paper.titleLines) && paper.titleLines.length
       ? `<h1 class="title-lines">${paper.titleLines.map(l => `<span class="title-line">${escape(l)}</span>`).join(" ")}</h1>`
       : `<h1>${escape(title)}</h1>`;
-    const info = `${research && artwork ? `<div class="paper-heading">${artwork}${heading}</div>` : heading}
+    const mascot = paper.mascot ?? {};
+    const mascotPrimary = url(mascot.image);
+    const mascotFallback = url(mascot.fallback);
+    const mascotWidth = Number.isFinite(Number(mascot.width)) && Number(mascot.width) > 0 ? Math.round(Number(mascot.width)) : 0;
+    const mascotHeight = Number.isFinite(Number(mascot.height)) && Number(mascot.height) > 0 ? Math.round(Number(mascot.height)) : 0;
+    const mascotDims = mascotWidth && mascotHeight ? ` width="${mascotWidth}" height="${mascotHeight}"` : "";
+    const mascotVisual = (mascotPrimary || mascotFallback)
+      ? `<picture class="title-mascot">${mascotPrimary && mascotFallback ? `<source srcset="${mascotPrimary}"${/\.webp(?:[?#]|$)/i.test(mascot.image) ? ' type="image/webp"' : ""}>` : ""}<img src="${mascotFallback || mascotPrimary}" alt="${escape(mascot.alt || "")}"${mascotDims} loading="eager" decoding="async"></picture>`
+      : "";
+    const titleBlock = mascotVisual ? `<div class="title-lockup">${mascotVisual}${heading}</div>` : heading;
+    const info = `${research && artwork ? `<div class="paper-heading">${artwork}${titleBlock}</div>` : titleBlock}
       ${paper.tagline ? `<p class="subtitle">${escape(paper.tagline)}</p>` : ""}
       ${authors ? `<p class="authors">${authors}</p>` : ""}
       ${affiliations ? `<p class="affiliations">${affiliations}</p>` : ""}
