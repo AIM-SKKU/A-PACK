@@ -4,7 +4,7 @@
 > <sup>1</sup>Sungkyunkwan University, <sup>2</sup>Korea University
 
 <p align="left">
-  <a href="https://aim-skku.github.io/A-PACK/"><img src="https://img.shields.io/static/v1?label=Project%20Page&message=A-PACK&color=blue&logo=github-pages" alt="Project Page"></a>
+  <a href="https://aim-skku.github.io/A-PACK"><img src="https://img.shields.io/static/v1?label=Project%20Page&message=A-PACK&color=blue&logo=github-pages" alt="Project Page"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-green.svg" alt="License: Apache-2.0"></a>
   <img src="https://img.shields.io/badge/Venue-AAAI%202027-1E2F5F.svg" alt="AAAI 2027">
 </p>
@@ -175,7 +175,7 @@ Camera-ready results on Qwen2.5-Omni-7B and 3B (`Avg.` is mean relative accuracy
   author    = {Lee, Kyeongyoon and Kim, Hongyeob and Kim, Youngeun and Hong, Sungeun},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027},
-  url       = {https://aim-skku.github.io/A-PACK/}
+  url       = {https://aim-skku.github.io/A-PACK}
 }
 ```
 
