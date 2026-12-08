@@ -19,7 +19,6 @@ Omni-modal large language models (e.g., **Qwen2.5-Omni**) jointly process audio,
 
 1. **Stage 1 (Pre-LLM — Local Redundancy-Aware Compression):** Preserves all audio tokens and compresses the redundant visual stream using CoSeLECT visual-continuity segmentation, query-weighted subclip scoring, batched local-window linear CKA with gated direct-similarity fallback, capped per-frame budget allocation, and batched Density-Aware FPS (DA-FPS) / low-cosine token selection.
 2. **Stage 2 (Inner-LLM — Progressive Query-Aware Compression):** Defers audio pruning until query-conditioned multimodal interactions form inside the decoder (starting at layer $L_{\text{mid}} = 14$ for 7B and $18$ for 3B), progressively pruning low-relevance audio and visual tokens using $O(N)$ last-query attention scores with lazy KV-cache slicing.
-3. **Audio-Encoder Optimization (enabled by default):** Skips unused audio-tower $H \times T \times T$ attention-logit materialization and per-layer `torch.cuda.empty_cache()` calls without changing audio-encoder outputs (`skip_audio_attn_logits: true`, controllable via `APACK_SKIP_AUDIO_ATTN_LOGITS=0` or `--no-skip-audio-logits`).
 
 ## Repository Structure
 
@@ -37,7 +36,7 @@ Omni-modal large language models (e.g., **Qwen2.5-Omni**) jointly process audio,
 │   │   ├── pre_llm_pruner.py               # Stage 1 pre-LLM pruning pipeline
 │   │   └── apack_pruner.py                 # APackPruner (Stage 1 + Stage 2)
 │   └── eval/
-│       ├── metrics.py                      # Layer-weighted FLOPs, TTFT breakdown, throughput, memory
+│       ├── metrics.py
 │       ├── media.py                        # Video audio-stream probing & frame/pixel-cap helpers
 │       └── runner.py                       # Unified MCQ evaluator (AVUT, WorldSense, Daily-Omni, Video-MME)
 ├── configs/
@@ -92,15 +91,6 @@ Download the evaluation benchmarks from their official releases and pass local p
 - **AVUT**: https://github.com/AVUT-Benchmark/AVUT (expects `AV_Human_data.json` and the video directory in `--video-dir`)
 - **Daily-Omni**: https://huggingface.co/datasets/liarliar/Daily-Omni (expects `qa.json` and `Videos/` in `--video-dir`)
 - **Video-MME**: https://huggingface.co/datasets/lmms-lab/Video-MME (expects `test-00000-of-00001.parquet` or `test_annots.csv` and video `*.mp4` files in `--video-dir`)
-
-## Canonical Configurations
-
-| Model | Prefill-FLOPs Tier | Config File | $R_{\text{pre}}$ | $P$ (%) | $L_{\text{mid}}$ | $L_{\text{steps}}$ |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| Qwen2.5-Omni-7B (28L) | 35% | `configs/qwen25_omni_7b_flops35.yaml` | 0.50 | 10.0 | 14 | 14 |
-| Qwen2.5-Omni-7B (28L) | 25% | `configs/qwen25_omni_7b_flops25.yaml` | 0.35 | 15.0 | 14 | 14 |
-| Qwen2.5-Omni-3B (36L) | 35% | `configs/qwen25_omni_3b_flops35.yaml` | 0.50 | 10.0 | 18 | 18 |
-| Qwen2.5-Omni-3B (36L) | 25% | `configs/qwen25_omni_3b_flops25.yaml` | 0.35 | 15.0 | 18 | 18 |
 
 ## Usage
 
@@ -163,14 +153,6 @@ from apack import load_apack_config, load_apack_model
 cfg = load_apack_config("configs/qwen25_omni_7b_flops25.yaml")
 model, processor = load_apack_model("Qwen/Qwen2.5-Omni-7B", config=cfg)
 ```
-
-### 4. Audio-Encoder Optimization Option
-
-By default (`skip_audio_attn_logits: true`), A-PACK skips computing unused audio-encoder last-layer $H \times T \times T$ attention logits and per-layer `torch.cuda.empty_cache()` calls. To disable this optimization:
-
-- Pass `--no-skip-audio-logits` on the CLI, or
-- Set `APACK_SKIP_AUDIO_ATTN_LOGITS=0` in the environment, or
-- Set `skip_audio_attn_logits: false` in your YAML config.
 
 ## Results
 
