@@ -1,0 +1,58 @@
+# A-PACK canonical configuration: Qwen2.5-Omni-3B — 35% Prefill-FLOPs Tier
+# Pre-LLM retention R_pre = 0.50; Inner-LLM query-aware drop P = 10% across layers 18..35 (L_mid = 18)
+
+model_size: "3b"
+flops_tier: "35"
+num_layers: 36
+
+# Stage 1: Pre-LLM audio-visual pruning
+r_pre: 0.50
+frame_ratio_min: 0.01
+frame_ratio_max_factor: 2.0
+
+coselect_tau_sim: 0.97
+coselect_gauss_sigma: 1.0
+coselect_min_len: 2
+coselect_max_len: 8
+coselect_enforce_max: false
+coselect_use_duration_weight: true
+coselect_use_w_as_visual: true
+coselect_score_norm: "minmax"
+
+cka_window_size: 3
+visual_weight: 0.9
+anchor_priority: 0.3
+frame_score_mode: "adaptive_l2_cka"
+frame_score_alpha: 0.90
+frame_score_cka_mean_max: 0.7763
+
+distance_chunk: true
+distance_video_chunk: 2048
+distance_audio_chunk: 2048
+distance_chunk_threshold: 8000000
+
+da_fps_k: 5
+da_fps_coverage_thr: 0.8
+da_fps_power: 0.5
+nonanchor_mode: "cos"
+nonanchor_policy: "low_cos"
+
+# Stage 2: Inner-LLM iterative query-aware pruning
+l_mid: 18
+p_percent: 10.0
+l_steps: 18
+end_target_ratio: 0.1501
+prefill_retention_max: 0.99
+last_query_only: true
+force_causal: true
+lazy_kv: true
+
+# Audio-encoder optimization (skip unused audio HxTxT logits & per-layer empty_cache)
+skip_audio_attn_logits: true
+
+# Runtime / video preprocessing defaults
+disable_talker: false
+collect_debug: true
+light_debug: true
+max_frames: 128
+video_max_pixels: 100352

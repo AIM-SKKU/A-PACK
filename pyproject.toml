@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apack"
+version = "0.1.0"
+description = "A-PACK: Training-free audio-visual token pruning for Qwen2.5-Omni"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["apack*"]
