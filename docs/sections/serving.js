@@ -7,7 +7,7 @@ defineSection({
   "blocks": [
     {
       "heading": "vLLM serving (Qwen2.5-Omni-7B)",
-      "text": "In vLLM, A-PACK cuts single-request TTFT on long videos by 37%.\n\nWith 16 concurrent requests, it serves 1.75× more requests per second.",
+      "text": "In vLLM, A-PACK cuts single-request TTFT by 37% and serves 1.75× more requests per second with 16 concurrent requests.",
       "table": {
         "columns": [
           "Metric",
@@ -18,10 +18,10 @@ defineSection({
         "rows": [
           {
             "cells": [
-              "TTFT, single request, long videos (ms, p50)",
-              "4991",
-              "3439",
-              "3142"
+              "Median TTFT, single request (ms) ↓",
+              "4,991",
+              "3,439",
+              "3,142"
             ],
             "best": [
               "A-PACK"
@@ -29,7 +29,7 @@ defineSection({
           },
           {
             "cells": [
-              "Throughput at 16 concurrent requests (req/s)",
+              "Throughput, 16 concurrent requests (req/s) ↑",
               "0.169",
               "0.263",
               "0.295"
@@ -40,10 +40,10 @@ defineSection({
           },
           {
             "cells": [
-              "TTFT p50 at 16 concurrent requests (ms)",
-              "22985",
-              "3522",
-              "3161"
+              "Median TTFT, 16 concurrent requests (ms) ↓",
+              "22,985",
+              "3,522",
+              "3,161"
             ],
             "best": [
               "A-PACK"
@@ -51,7 +51,7 @@ defineSection({
           },
           {
             "cells": [
-              "Max concurrent requests without preemption (capacity test)",
+              "Max concurrent requests before preemption ↑",
               "13",
               "30",
               "30"
